@@ -906,5 +906,23 @@
       "source_url": "https://verda.com/pricing"
     },
     "gpu_available": true
+  },
+  "entronyx": {
+    "name": "ENTRONYX CLOUD",
+    "country": "DE",
+    "flag": "/flags/de.svg",
+    "type": "managed",
+    "managed_k8s": true,
+    "control_plane_cost": 0,
+    "locations": [
+      "fra1",
+      "hel1",
+      "lon1"
+    ],
+    "certifications": [],
+    "egress_free_tb": 20,
+    "website": "https://entronyx.cloud/en/cloud",
+    "api_pricing_url": "https://entronyx.cloud/en/preise",
+    "gpu_available": true
   }
 }
