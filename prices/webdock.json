@@ -1,9 +1,9 @@
 {
   "provider": "webdock",
-  "fetched_at": "2026-10-12T00:00:00.000Z",
-  "source": "static",
-  "source_url": "https://webdock.io/en/pricing",
-  "manual": true,
+  "fetched_at": "2026-12-02T10:29:13Z",
+  "source": "https://api.webdock.io/v1/profiles?locationId=dk",
+  "source_url": "https://api.webdock.io/v1/profiles?locationId=dk",
+  "manual": false,
   "control_plane_cost": null,
   "instances": [
     {
@@ -86,5 +86,6 @@
     "ddos_protection": {
       "included": true
     }
-  }
+  },
+  "unknown_plan_codes": []
 }
