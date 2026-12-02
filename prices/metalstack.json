@@ -1,9 +1,9 @@
 {
   "provider": "metalstack",
-  "fetched_at": "2026-06-15T00:00:00.000Z",
-  "source": "static",
+  "fetched_at": "2026-12-02T10:28:38Z",
+  "source": "https://api.metalstack.cloud/api.v1.PaymentService/GetDefaultPrices",
   "source_url": "https://metalstack.cloud/en/prices",
-  "manual": true,
+  "manual": false,
   "control_plane_cost": 216,
   "infrastructure_type": "bare-metal",
   "instances": [
@@ -15,7 +15,7 @@
       "disk_gb": 894,
       "disk_type": "nvme",
       "price_hourly": 0.75,
-      "price_monthly": 540,
+      "price_monthly": 547.5,
       "currency": "EUR",
       "architecture": "x86",
       "location": "de-muc",
@@ -31,7 +31,7 @@
       "disk_gb": 894,
       "disk_type": "nvme",
       "price_hourly": 1.15,
-      "price_monthly": 828,
+      "price_monthly": 839.5,
       "currency": "EUR",
       "architecture": "x86",
       "location": "de-muc",
@@ -47,7 +47,7 @@
       "disk_gb": 894,
       "disk_type": "nvme",
       "price_hourly": 1.75,
-      "price_monthly": 1260,
+      "price_monthly": 1277.5,
       "currency": "EUR",
       "architecture": "x86",
       "location": "de-muc",
@@ -86,5 +86,6 @@
     "dedicated_firewall": true,
     "ids_logging": true,
     "notes": "Kubernetes worker nodes are physical servers dedicated to single tenant"
-  }
+  },
+  "unknown_plan_codes": []
 }
