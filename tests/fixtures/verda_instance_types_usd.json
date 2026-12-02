@@ -1,0 +1,1231 @@
+[
+  {
+    "best_for": [],
+    "cpu": {
+      "description": "32 CPU",
+      "number_of_cores": 32
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "1x GB300 SXM6 288GB",
+      "number_of_gpus": 1
+    },
+    "gpu_memory": {
+      "description": "288GB GPU RAM",
+      "size_in_gigabytes": 288
+    },
+    "id": "fb300f00-0000-4000-8000-fb300f000001",
+    "instance_type": "1GB300.32V",
+    "memory": {
+      "description": "225GB RAM",
+      "size_in_gigabytes": 225
+    },
+    "model": "GB300",
+    "name": "GB300 SXM6 288GB",
+    "p2p": "1.8 TB/s",
+    "price_per_hour": "15.16",
+    "spot_price": "7.579",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "15.16",
+        "spot_price": "7.579"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "15.16",
+        "spot_price": "7.579"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "15.16",
+        "spot_price": "7.579"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "19.54",
+        "spot_price": "9.769"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "15.16",
+    "serverless_price": "0",
+    "serverless_spot_price": "0",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "NVIDIA",
+    "display_name": null,
+    "supported_os": []
+  },
+  {
+    "best_for": [],
+    "cpu": {
+      "description": "240 CPU",
+      "number_of_cores": 240
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "8x B300 SXM6 268GB",
+      "number_of_gpus": 8
+    },
+    "gpu_memory": {
+      "description": "2144GB GPU RAM",
+      "size_in_gigabytes": 2144
+    },
+    "id": "b300b300-b300-4000-8000-b300b300b308",
+    "instance_type": "8B300.240V",
+    "memory": {
+      "description": "2040GB RAM",
+      "size_in_gigabytes": 2040
+    },
+    "model": "B300",
+    "name": "B300 SXM6 268GB",
+    "p2p": "1.8 TB/s",
+    "price_per_hour": "105.4",
+    "spot_price": "52.72",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "105.4",
+        "spot_price": "52.72"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "105.4",
+        "spot_price": "52.72"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "105.4",
+        "spot_price": "52.72"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "135.9",
+        "spot_price": "67.96"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "105.4",
+    "serverless_price": "116.0",
+    "serverless_spot_price": "57.99",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "NVIDIA",
+    "display_name": null,
+    "supported_os": [
+      "24.04.base",
+      "24.04.cuda12.9",
+      "24.04.cuda12.9.docker",
+      "24.04.cuda13.0",
+      "24.04.cuda13.0.docker",
+      "24.04.cuda13.0.verda-gpuburn",
+      "24.04.cuda13.0.verda-gpureset",
+      "24.04.cuda13.1",
+      "24.04.cuda13.2",
+      "24.04.cuda13.2.docker",
+      "24.04.cuda13.4",
+      "24.04.cuda13.4.docker",
+      "24.04.kubernetes1.31.1.cuda12.9.qcow2",
+      "26.04.base",
+      "26.04.cuda12.9",
+      "26.04.cuda12.9.docker",
+      "26.04.cuda13.0",
+      "26.04.cuda13.0.docker",
+      "26.04.cuda13.1",
+      "26.04.cuda13.1.docker",
+      "26.04.cuda13.1.kubernetes-1.35.4",
+      "26.04.cuda13.2",
+      "26.04.cuda13.2.docker",
+      "26.04.cuda13.2.kubernetes-1.33.13",
+      "26.04.cuda13.2.kubernetes-1.34.9",
+      "26.04.cuda13.4",
+      "26.04.cuda13.4.docker",
+      "26.04.cuda13.4.docker.jupyterlab",
+      "26.04.cuda13.4.kubernetes-1.35.8",
+      "26.04.cuda13.4.kubernetes-1.36.4",
+      "26.04.cuda13.4.kubernetes-1.37.0",
+      "debian13.base",
+      "debian13.cuda13.4",
+      "debian13.cuda13.4.kubernetes-1.35.8",
+      "debian13.cuda13.4.kubernetes-1.36.4",
+      "debian13.cuda13.4.kubernetes-1.37.0",
+      "eren-instance-group-test-cluster-k8s-1.36.4",
+      "fedora44.base",
+      "fedora44.cuda13.4",
+      "jupyter.cuda.12.8",
+      "ubuntu-22.04",
+      "ubuntu-22.04-cuda-12.8-cluster",
+      "ubuntu-22.04-cuda-12.8-open",
+      "ubuntu-22.04-cuda-12.8-open-docker",
+      "ubuntu-22.04-cuda-13.0-open",
+      "ubuntu-22.04-cuda-13.0-open-docker",
+      "ubuntu-24.04",
+      "ubuntu-24.04-cuda-12.8-open",
+      "ubuntu-24.04-cuda-12.8-open-docker",
+      "ubuntu-24.04-cuda-13.0-open",
+      "ubuntu-24.04-cuda-13.0-open-docker",
+      "ubuntu-26.04"
+    ]
+  },
+  {
+    "best_for": [
+      "Gargantuan ML models",
+      "Multi-GPU training",
+      "FP64 HPC",
+      "NVLINK"
+    ],
+    "cpu": {
+      "description": "30 CPU",
+      "number_of_cores": 30
+    },
+    "deploy_warning": "H100: Use Nvidia driver 535 or higher for best performance",
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "1x H100 SXM5 80GB",
+      "number_of_gpus": 1
+    },
+    "gpu_memory": {
+      "description": "80GB GPU RAM",
+      "size_in_gigabytes": 80
+    },
+    "id": "c01dd00d-0000-480b-ae4e-d429115d055b",
+    "instance_type": "1H100.80S.30V",
+    "memory": {
+      "description": "120GB RAM",
+      "size_in_gigabytes": 120
+    },
+    "model": "H100",
+    "name": "H100 SXM5 80GB",
+    "p2p": null,
+    "price_per_hour": "5.508",
+    "spot_price": "2.754",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "5.508",
+        "spot_price": "2.754"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "5.508",
+        "spot_price": "2.754"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "5.508",
+        "spot_price": "2.754"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "5.508",
+        "spot_price": "2.754"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "5.508",
+    "serverless_price": "6.059",
+    "serverless_spot_price": "3.029",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "NVIDIA",
+    "display_name": null,
+    "supported_os": [
+      "24.04.base",
+      "24.04.cuda12.9",
+      "24.04.cuda12.9.docker",
+      "24.04.cuda13.0",
+      "24.04.cuda13.0.docker",
+      "24.04.cuda13.0.verda-gpuburn",
+      "24.04.cuda13.0.verda-gpureset",
+      "24.04.cuda13.1",
+      "24.04.cuda13.2",
+      "24.04.cuda13.2.docker",
+      "24.04.cuda13.4",
+      "24.04.cuda13.4.docker",
+      "24.04.kubernetes1.31.1.cuda12.9.qcow2",
+      "26.04.base",
+      "26.04.cuda12.9",
+      "26.04.cuda12.9.docker",
+      "26.04.cuda13.0",
+      "26.04.cuda13.0.docker",
+      "26.04.cuda13.1",
+      "26.04.cuda13.1.docker",
+      "26.04.cuda13.1.kubernetes-1.35.4",
+      "26.04.cuda13.2",
+      "26.04.cuda13.2.docker",
+      "26.04.cuda13.2.kubernetes-1.33.13",
+      "26.04.cuda13.2.kubernetes-1.34.9",
+      "26.04.cuda13.4",
+      "26.04.cuda13.4.docker",
+      "26.04.cuda13.4.docker.jupyterlab",
+      "26.04.cuda13.4.kubernetes-1.35.8",
+      "26.04.cuda13.4.kubernetes-1.36.4",
+      "26.04.cuda13.4.kubernetes-1.37.0",
+      "debian13.base",
+      "debian13.cuda13.4",
+      "debian13.cuda13.4.kubernetes-1.35.8",
+      "debian13.cuda13.4.kubernetes-1.36.4",
+      "debian13.cuda13.4.kubernetes-1.37.0",
+      "eren-instance-group-test-cluster-k8s-1.36.4",
+      "fedora44.base",
+      "fedora44.cuda13.4",
+      "jupyter",
+      "jupyter.cuda.12.8",
+      "ubuntu-22.04",
+      "ubuntu-22.04-cuda-12.0",
+      "ubuntu-22.04-cuda-12.0-docker",
+      "ubuntu-22.04-cuda-12.1",
+      "ubuntu-22.04-cuda-12.1-docker",
+      "ubuntu-22.04-cuda-12.3",
+      "ubuntu-22.04-cuda-12.3-docker",
+      "ubuntu-22.04-cuda-12.4",
+      "ubuntu-22.04-cuda-12.4-cluster",
+      "ubuntu-22.04-cuda-12.4-docker",
+      "ubuntu-22.04-cuda-12.8-cluster",
+      "ubuntu-22.04-cuda-12.8-open",
+      "ubuntu-22.04-cuda-12.8-open-docker",
+      "ubuntu-22.04-cuda-13.0-open",
+      "ubuntu-22.04-cuda-13.0-open-docker",
+      "ubuntu-24.04",
+      "ubuntu-24.04-cuda-12.6",
+      "ubuntu-24.04-cuda-12.6-docker",
+      "ubuntu-24.04-cuda-12.8-open",
+      "ubuntu-24.04-cuda-12.8-open-docker",
+      "ubuntu-24.04-cuda-13.0-open",
+      "ubuntu-24.04-cuda-13.0-open-docker",
+      "ubuntu-26.04"
+    ]
+  },
+  {
+    "best_for": [
+      "Small ML models",
+      "Multi-GPU training",
+      "FP64 calculations",
+      "NVLINK"
+    ],
+    "cpu": {
+      "description": "4 CPU (INTEL XEON)",
+      "number_of_cores": 4,
+      "model": "INTEL XEON"
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "1x Tesla V100 16GB",
+      "number_of_gpus": 1
+    },
+    "gpu_memory": {
+      "description": "16GB GPU RAM",
+      "size_in_gigabytes": 16
+    },
+    "id": "91f291d9-2e2b-4da5-868f-d20e48572349",
+    "instance_type": "1V100.4V",
+    "memory": {
+      "description": "18GB RAM",
+      "size_in_gigabytes": 18
+    },
+    "model": "Tesla V100",
+    "name": "Tesla V100 16GB",
+    "p2p": null,
+    "price_per_hour": "0.2680",
+    "spot_price": "0.1340",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "0.2680",
+        "spot_price": "0.1340"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "0.2680",
+        "spot_price": "0.1340"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "0.2680",
+        "spot_price": "0.1340"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "0.2680",
+        "spot_price": "0.1340"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "0.2680",
+    "serverless_price": "0",
+    "serverless_spot_price": "0",
+    "storage": {
+      "description": "225GB NVME",
+      "size_in_gigabytes": 225
+    },
+    "currency": "usd",
+    "manufacturer": "NVIDIA",
+    "display_name": null,
+    "supported_os": [
+      "24.04.base",
+      "24.04.cuda12.9-v100",
+      "24.04.cuda12.9-v100.docker",
+      "24.04.cuda13.0.verda-gpuburn",
+      "24.04.cuda13.0.verda-gpureset",
+      "26.04.base",
+      "26.04.cuda13.1",
+      "26.04.cuda13.1.docker",
+      "26.04.cuda13.1.kubernetes-1.35.4",
+      "debian13.base",
+      "fedora44.base",
+      "jupyter",
+      "ubuntu-22.04",
+      "ubuntu-22.04-cuda-12.0",
+      "ubuntu-22.04-cuda-12.0-docker",
+      "ubuntu-22.04-cuda-12.1",
+      "ubuntu-22.04-cuda-12.1-docker",
+      "ubuntu-22.04-cuda-12.3",
+      "ubuntu-22.04-cuda-12.3-docker",
+      "ubuntu-22.04-cuda-12.4",
+      "ubuntu-22.04-cuda-12.4-cluster",
+      "ubuntu-22.04-cuda-12.4-docker",
+      "ubuntu-24.04",
+      "ubuntu-24.04-cuda-12.6",
+      "ubuntu-24.04-cuda-12.6-docker",
+      "ubuntu-26.04"
+    ]
+  },
+  {
+    "best_for": [
+      "Large ML models",
+      "32-16-8 bit operations",
+      "Single-GPU training"
+    ],
+    "cpu": {
+      "description": "20 CPU",
+      "number_of_cores": 20
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "1x L40S 48GB",
+      "number_of_gpus": 1
+    },
+    "gpu_memory": {
+      "description": "48GB GPU RAM",
+      "size_in_gigabytes": 48
+    },
+    "id": "40000000-a5d2-4972-ae4e-d429115d055b",
+    "instance_type": "1L40S.20V",
+    "memory": {
+      "description": "60GB RAM",
+      "size_in_gigabytes": 60
+    },
+    "model": "L40S",
+    "name": "L40S 48GB",
+    "p2p": null,
+    "price_per_hour": "2.079",
+    "spot_price": "1.040",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "2.079",
+        "spot_price": "1.040"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "2.018",
+        "spot_price": "1.009"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "2.079",
+        "spot_price": "1.040"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "2.079",
+        "spot_price": "1.040"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "2.079",
+    "serverless_price": "2.287",
+    "serverless_spot_price": "1.144",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "NVIDIA",
+    "display_name": null,
+    "supported_os": [
+      "24.04.base",
+      "24.04.cuda12.9",
+      "24.04.cuda12.9.docker",
+      "24.04.cuda13.0",
+      "24.04.cuda13.0.docker",
+      "24.04.cuda13.0.verda-gpuburn",
+      "24.04.cuda13.0.verda-gpureset",
+      "24.04.cuda13.1",
+      "24.04.cuda13.2",
+      "24.04.cuda13.2.docker",
+      "24.04.cuda13.4",
+      "24.04.cuda13.4.docker",
+      "26.04.base",
+      "26.04.cuda12.9",
+      "26.04.cuda12.9.docker",
+      "26.04.cuda13.0",
+      "26.04.cuda13.0.docker",
+      "26.04.cuda13.1",
+      "26.04.cuda13.1.docker",
+      "26.04.cuda13.1.kubernetes-1.35.4",
+      "26.04.cuda13.2",
+      "26.04.cuda13.2.docker",
+      "26.04.cuda13.2.kubernetes-1.33.13",
+      "26.04.cuda13.2.kubernetes-1.34.9",
+      "26.04.cuda13.4",
+      "26.04.cuda13.4.docker",
+      "26.04.cuda13.4.docker.jupyterlab",
+      "26.04.cuda13.4.kubernetes-1.35.8",
+      "26.04.cuda13.4.kubernetes-1.36.4",
+      "26.04.cuda13.4.kubernetes-1.37.0",
+      "debian13.base",
+      "debian13.cuda13.4",
+      "debian13.cuda13.4.kubernetes-1.35.8",
+      "debian13.cuda13.4.kubernetes-1.36.4",
+      "debian13.cuda13.4.kubernetes-1.37.0",
+      "eren-instance-group-test-cluster-k8s-1.36.4",
+      "fedora44.base",
+      "fedora44.cuda13.4",
+      "jupyter",
+      "jupyter.cuda.12.8",
+      "ubuntu-22.04",
+      "ubuntu-22.04-cuda-12.0",
+      "ubuntu-22.04-cuda-12.0-docker",
+      "ubuntu-22.04-cuda-12.1",
+      "ubuntu-22.04-cuda-12.1-docker",
+      "ubuntu-22.04-cuda-12.3",
+      "ubuntu-22.04-cuda-12.3-docker",
+      "ubuntu-22.04-cuda-12.4",
+      "ubuntu-22.04-cuda-12.4-cluster",
+      "ubuntu-22.04-cuda-12.4-docker",
+      "ubuntu-22.04-cuda-12.8-cluster",
+      "ubuntu-22.04-cuda-12.8-open",
+      "ubuntu-22.04-cuda-12.8-open-docker",
+      "ubuntu-22.04-cuda-13.0-open",
+      "ubuntu-22.04-cuda-13.0-open-docker",
+      "ubuntu-24.04",
+      "ubuntu-24.04-cuda-12.6",
+      "ubuntu-24.04-cuda-12.6-docker",
+      "ubuntu-24.04-cuda-12.8-open",
+      "ubuntu-24.04-cuda-12.8-open-docker",
+      "ubuntu-24.04-cuda-13.0-open",
+      "ubuntu-24.04-cuda-13.0-open-docker",
+      "ubuntu-26.04"
+    ]
+  },
+  {
+    "best_for": [
+      "Running services",
+      "API server",
+      "Data transfers"
+    ],
+    "cpu": {
+      "description": "4 CPU (AMD EPYC Turin 9655 96-Core)",
+      "number_of_cores": 4,
+      "model": "AMD EPYC Turin 9655 96-Core"
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "",
+      "number_of_gpus": 0
+    },
+    "gpu_memory": {
+      "description": "",
+      "size_in_gigabytes": 0
+    },
+    "id": "3f9a2584-901b-4453-8db5-0bffec5768f0",
+    "instance_type": "CPU-TURIN.4V.16G",
+    "memory": {
+      "description": "16GB RAM",
+      "size_in_gigabytes": 16
+    },
+    "model": "CPU Node Turin",
+    "name": "AMD Turin",
+    "p2p": null,
+    "price_per_hour": "0.04800",
+    "spot_price": "0.01920",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "0.04800",
+        "spot_price": "0.01920"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "0.04800",
+        "spot_price": "0.01920"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "0.04800",
+        "spot_price": "0.01920"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "0.04800",
+        "spot_price": "0.01920"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "0.04800",
+    "serverless_price": "0",
+    "serverless_spot_price": "0",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "AMD",
+    "display_name": "Turin",
+    "supported_os": [
+      "24.04.base",
+      "24.04.cuda12.9",
+      "24.04.cuda12.9.docker",
+      "24.04.cuda13.0",
+      "24.04.cuda13.0.docker",
+      "24.04.cuda13.0.verda-gpuburn",
+      "24.04.cuda13.0.verda-gpureset",
+      "24.04.cuda13.1",
+      "24.04.cuda13.2",
+      "24.04.cuda13.2.docker",
+      "24.04.cuda13.4",
+      "24.04.cuda13.4.docker",
+      "26.04.base",
+      "26.04.cuda12.9",
+      "26.04.cuda12.9.docker",
+      "26.04.cuda13.0",
+      "26.04.cuda13.0.docker",
+      "26.04.cuda13.1",
+      "26.04.cuda13.1.docker",
+      "26.04.cuda13.1.kubernetes-1.35.4",
+      "26.04.cuda13.2",
+      "26.04.cuda13.2.docker",
+      "26.04.cuda13.2.kubernetes-1.35.8",
+      "26.04.cuda13.2.kubernetes-1.36.4",
+      "26.04.cuda13.2.kubernetes-1.37.0",
+      "26.04.cuda13.4",
+      "26.04.cuda13.4.docker",
+      "26.04.cuda13.4.docker.jupyterlab",
+      "26.04.cuda13.4.kubernetes-1.35.8",
+      "26.04.cuda13.4.kubernetes-1.36.4",
+      "26.04.cuda13.4.kubernetes-1.37.0",
+      "debian13.base",
+      "debian13.cuda13.4",
+      "debian13.cuda13.4.kubernetes-1.35.8",
+      "debian13.cuda13.4.kubernetes-1.36.4",
+      "debian13.cuda13.4.kubernetes-1.37.0",
+      "debian13.lb-envoy",
+      "eren-instance-group-test-cluster-k8s-1.36.4",
+      "jupyter",
+      "jupyter.cuda.12.8",
+      "ubuntu-22.04",
+      "ubuntu-22.04-cuda-12.0",
+      "ubuntu-22.04-cuda-12.0-docker",
+      "ubuntu-22.04-cuda-12.1",
+      "ubuntu-22.04-cuda-12.1-docker",
+      "ubuntu-22.04-cuda-12.3",
+      "ubuntu-22.04-cuda-12.3-docker",
+      "ubuntu-22.04-cuda-12.4",
+      "ubuntu-22.04-cuda-12.4-cluster",
+      "ubuntu-22.04-cuda-12.4-docker",
+      "ubuntu-22.04-cuda-12.8-cluster",
+      "ubuntu-22.04-cuda-12.8-open",
+      "ubuntu-22.04-cuda-12.8-open-docker",
+      "ubuntu-22.04-cuda-13.0-open",
+      "ubuntu-22.04-cuda-13.0-open-docker",
+      "ubuntu-24.04",
+      "ubuntu-24.04-cuda-12.6",
+      "ubuntu-24.04-cuda-12.6-docker",
+      "ubuntu-24.04-cuda-12.8-open",
+      "ubuntu-24.04-cuda-12.8-open-docker",
+      "ubuntu-24.04-cuda-13.0-open",
+      "ubuntu-24.04-cuda-13.0-open-docker",
+      "ubuntu-26.04"
+    ]
+  },
+  {
+    "best_for": [
+      "Running services",
+      "API server",
+      "Data transfers"
+    ],
+    "cpu": {
+      "description": "4 CPU (AMD EPYC Rome or Milan 7B12/3/4 64-Core)",
+      "number_of_cores": 4,
+      "model": "AMD EPYC Rome or Milan 7B12/3/4 64-Core"
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "",
+      "number_of_gpus": 0
+    },
+    "gpu_memory": {
+      "description": "",
+      "size_in_gigabytes": 0
+    },
+    "id": "ccc00000-a5d2-4972-ae4e-d429115d055b",
+    "instance_type": "CPU.4V.16G",
+    "memory": {
+      "description": "16GB RAM",
+      "size_in_gigabytes": 16
+    },
+    "model": "CPU Node",
+    "name": "AMD Rome+",
+    "p2p": null,
+    "price_per_hour": "0.04800",
+    "spot_price": "0.01920",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "0.04800",
+        "spot_price": "0.01920"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "0.04800",
+        "spot_price": "0.01920"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "0.04800",
+        "spot_price": "0.01920"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "0.04800",
+        "spot_price": "0.01920"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "0.04800",
+    "serverless_price": "0.05280",
+    "serverless_spot_price": "0.02110",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "AMD",
+    "display_name": "Rome/Milan",
+    "supported_os": [
+      "24.04.base",
+      "24.04.cuda12.9",
+      "24.04.cuda12.9.docker",
+      "24.04.cuda13.0",
+      "24.04.cuda13.0.docker",
+      "24.04.cuda13.0.verda-gpuburn",
+      "24.04.cuda13.0.verda-gpureset",
+      "24.04.cuda13.1",
+      "24.04.cuda13.2",
+      "24.04.cuda13.2.docker",
+      "24.04.cuda13.4",
+      "24.04.cuda13.4.docker",
+      "26.04.base",
+      "26.04.cuda12.9",
+      "26.04.cuda12.9.docker",
+      "26.04.cuda13.0",
+      "26.04.cuda13.0.docker",
+      "26.04.cuda13.1",
+      "26.04.cuda13.1.docker",
+      "26.04.cuda13.1.kubernetes-1.35.4",
+      "26.04.cuda13.2",
+      "26.04.cuda13.2.docker",
+      "26.04.cuda13.2.kubernetes-1.33.13",
+      "26.04.cuda13.2.kubernetes-1.34.9",
+      "26.04.cuda13.2.kubernetes-1.35.8",
+      "26.04.cuda13.2.kubernetes-1.36.4",
+      "26.04.cuda13.2.kubernetes-1.37.0",
+      "26.04.cuda13.4",
+      "26.04.cuda13.4.docker",
+      "26.04.cuda13.4.docker.jupyterlab",
+      "26.04.cuda13.4.kubernetes-1.35.8",
+      "26.04.cuda13.4.kubernetes-1.35.8.cluster-k8s",
+      "26.04.cuda13.4.kubernetes-1.35.8.cluster-k8s-slinky",
+      "26.04.cuda13.4.kubernetes-1.36.4",
+      "26.04.cuda13.4.kubernetes-1.36.4.cluster-k8s",
+      "26.04.cuda13.4.kubernetes-1.36.4.cluster-k8s-slinky",
+      "26.04.cuda13.4.kubernetes-1.37.0",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-aii-test",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-slinky",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-slinky-aii-test",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-slinky-stack-test",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-stack-test",
+      "debian13.base",
+      "debian13.cuda13.4",
+      "debian13.cuda13.4.kubernetes-1.35.8",
+      "debian13.cuda13.4.kubernetes-1.36.4",
+      "debian13.cuda13.4.kubernetes-1.37.0",
+      "debian13.lb-envoy",
+      "eren-instance-group-test-cluster-k8s-1.36.4",
+      "fedora44.base",
+      "fedora44.cuda13.4",
+      "jupyter",
+      "jupyter.cuda.12.8",
+      "slinky-ic-test-1f1ecce4",
+      "slinky-ic-test-5870d1f4",
+      "test-k8s137-slurm-190",
+      "ubuntu-22.04",
+      "ubuntu-22.04-cuda-12.0",
+      "ubuntu-22.04-cuda-12.0-docker",
+      "ubuntu-22.04-cuda-12.1",
+      "ubuntu-22.04-cuda-12.1-docker",
+      "ubuntu-22.04-cuda-12.3",
+      "ubuntu-22.04-cuda-12.3-docker",
+      "ubuntu-22.04-cuda-12.4",
+      "ubuntu-22.04-cuda-12.4-cluster",
+      "ubuntu-22.04-cuda-12.4-docker",
+      "ubuntu-22.04-cuda-12.8-cluster",
+      "ubuntu-22.04-cuda-12.8-open",
+      "ubuntu-22.04-cuda-12.8-open-docker",
+      "ubuntu-22.04-cuda-13.0-open",
+      "ubuntu-22.04-cuda-13.0-open-docker",
+      "ubuntu-24.04",
+      "ubuntu-24.04-cuda-12.6",
+      "ubuntu-24.04-cuda-12.6-docker",
+      "ubuntu-24.04-cuda-12.8-open",
+      "ubuntu-24.04-cuda-12.8-open-docker",
+      "ubuntu-24.04-cuda-13.0-open",
+      "ubuntu-24.04-cuda-13.0-open-docker",
+      "ubuntu-26.04"
+    ]
+  },
+  {
+    "best_for": [
+      "Running services",
+      "API server",
+      "Data transfers"
+    ],
+    "cpu": {
+      "description": "360 CPU (AMD EPYC Genoa 9654 96-Core)",
+      "number_of_cores": 360,
+      "model": "AMD EPYC Genoa 9654 96-Core"
+    },
+    "deploy_warning": "",
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "",
+      "number_of_gpus": 0
+    },
+    "gpu_memory": {
+      "description": "",
+      "size_in_gigabytes": 0
+    },
+    "id": "ccc10001-a5d2-4972-ae4e-d429115d055b",
+    "instance_type": "CPU.360V.1440G",
+    "memory": {
+      "description": "1440GB RAM",
+      "size_in_gigabytes": 1440
+    },
+    "model": "CPU Node",
+    "name": "AMD Rome+",
+    "p2p": "",
+    "price_per_hour": "4.320",
+    "spot_price": "1.728",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "4.320",
+        "spot_price": "1.728"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "4.320",
+        "spot_price": "1.728"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "4.320",
+        "spot_price": "1.728"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "4.320",
+        "spot_price": "1.728"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "4.320",
+    "serverless_price": "4.752",
+    "serverless_spot_price": "1.899",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "AMD",
+    "display_name": "Genoa",
+    "supported_os": [
+      "24.04.base",
+      "24.04.cuda12.9",
+      "24.04.cuda12.9.docker",
+      "24.04.cuda13.0",
+      "24.04.cuda13.0.docker",
+      "24.04.cuda13.0.verda-gpuburn",
+      "24.04.cuda13.0.verda-gpureset",
+      "24.04.cuda13.1",
+      "24.04.cuda13.2",
+      "24.04.cuda13.2.docker",
+      "24.04.cuda13.4",
+      "24.04.cuda13.4.docker",
+      "26.04.base",
+      "26.04.cuda12.9",
+      "26.04.cuda12.9.docker",
+      "26.04.cuda13.0",
+      "26.04.cuda13.0.docker",
+      "26.04.cuda13.1",
+      "26.04.cuda13.1.docker",
+      "26.04.cuda13.1.kubernetes-1.35.4",
+      "26.04.cuda13.2",
+      "26.04.cuda13.2.docker",
+      "26.04.cuda13.2.kubernetes-1.33.13",
+      "26.04.cuda13.2.kubernetes-1.34.9",
+      "26.04.cuda13.2.kubernetes-1.35.8",
+      "26.04.cuda13.2.kubernetes-1.36.4",
+      "26.04.cuda13.2.kubernetes-1.37.0",
+      "26.04.cuda13.4",
+      "26.04.cuda13.4.docker",
+      "26.04.cuda13.4.docker.jupyterlab",
+      "26.04.cuda13.4.kubernetes-1.35.8",
+      "26.04.cuda13.4.kubernetes-1.35.8.cluster-k8s",
+      "26.04.cuda13.4.kubernetes-1.35.8.cluster-k8s-slinky",
+      "26.04.cuda13.4.kubernetes-1.36.4",
+      "26.04.cuda13.4.kubernetes-1.36.4.cluster-k8s",
+      "26.04.cuda13.4.kubernetes-1.36.4.cluster-k8s-slinky",
+      "26.04.cuda13.4.kubernetes-1.37.0",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-aii-test",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-slinky",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-slinky-aii-test",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-slinky-stack-test",
+      "26.04.cuda13.4.kubernetes-1.37.0.cluster-k8s-stack-test",
+      "debian13.base",
+      "debian13.cuda13.4",
+      "debian13.cuda13.4.kubernetes-1.35.8",
+      "debian13.cuda13.4.kubernetes-1.36.4",
+      "debian13.cuda13.4.kubernetes-1.37.0",
+      "debian13.lb-envoy",
+      "eren-instance-group-test-cluster-k8s-1.36.4",
+      "fedora44.base",
+      "fedora44.cuda13.4",
+      "jupyter",
+      "jupyter.cuda.12.8",
+      "slinky-ic-test-1f1ecce4",
+      "slinky-ic-test-5870d1f4",
+      "test-k8s137-slurm-190",
+      "ubuntu-22.04",
+      "ubuntu-22.04-cuda-12.0",
+      "ubuntu-22.04-cuda-12.0-docker",
+      "ubuntu-22.04-cuda-12.1",
+      "ubuntu-22.04-cuda-12.1-docker",
+      "ubuntu-22.04-cuda-12.3",
+      "ubuntu-22.04-cuda-12.3-docker",
+      "ubuntu-22.04-cuda-12.4",
+      "ubuntu-22.04-cuda-12.4-cluster",
+      "ubuntu-22.04-cuda-12.4-docker",
+      "ubuntu-22.04-cuda-12.8-cluster",
+      "ubuntu-22.04-cuda-12.8-open",
+      "ubuntu-22.04-cuda-12.8-open-docker",
+      "ubuntu-22.04-cuda-13.0-open",
+      "ubuntu-22.04-cuda-13.0-open-docker",
+      "ubuntu-24.04",
+      "ubuntu-24.04-cuda-12.6",
+      "ubuntu-24.04-cuda-12.6-docker",
+      "ubuntu-24.04-cuda-12.8-open",
+      "ubuntu-24.04-cuda-12.8-open-docker",
+      "ubuntu-24.04-cuda-13.0-open",
+      "ubuntu-24.04-cuda-13.0-open-docker",
+      "ubuntu-26.04"
+    ]
+  },
+  {
+    "best_for": [
+      "Confidential Computing",
+      "Secure Workloads"
+    ],
+    "cpu": {
+      "description": "30 CPU",
+      "number_of_cores": 30
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "1x RTX PRO 6000 CC 96GB",
+      "number_of_gpus": 1
+    },
+    "gpu_memory": {
+      "description": "96GB GPU RAM",
+      "size_in_gigabytes": 96
+    },
+    "id": "a7142910-939d-4f78-95e5-8614635f8bc1",
+    "instance_type": "1RTXPRO6000.30V.CC",
+    "memory": {
+      "description": "90GB RAM",
+      "size_in_gigabytes": 90
+    },
+    "model": "RTX PRO 6000 CC",
+    "name": "RTX PRO 6000 CC 96GB",
+    "p2p": null,
+    "price_per_hour": "3.071",
+    "spot_price": "1.536",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "3.071",
+        "spot_price": "1.536"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "3.071",
+        "spot_price": "1.536"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "3.071",
+        "spot_price": "1.536"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "3.071",
+        "spot_price": "1.536"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "3.071",
+    "serverless_price": "0",
+    "serverless_spot_price": "0",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "NVIDIA",
+    "display_name": null,
+    "supported_os": [
+      "24.04.cuda13.2.cc",
+      "24.04.cuda13.4.cc",
+      "26.04.cuda13.2.cc",
+      "26.04.cuda13.4.cc"
+    ]
+  },
+  {
+    "best_for": [
+      "Confidential Computing",
+      "Secure Workloads"
+    ],
+    "cpu": {
+      "description": "120 CPU (AMD EPYC)",
+      "number_of_cores": 120,
+      "model": "AMD EPYC"
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "4x B300 CC SXM6 268GB",
+      "number_of_gpus": 4
+    },
+    "gpu_memory": {
+      "description": "1072GB GPU RAM",
+      "size_in_gigabytes": 1072
+    },
+    "id": "a5e55451-8d42-4bdb-8de4-191b89ac1955",
+    "instance_type": "4B300.120V.CC.AMD",
+    "memory": {
+      "description": "1020GB RAM",
+      "size_in_gigabytes": 1020
+    },
+    "model": "B300 CC",
+    "name": "B300 CC SXM6 268GB",
+    "p2p": "1.8 TB/s",
+    "price_per_hour": "53.77",
+    "spot_price": "26.89",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "53.77",
+        "spot_price": "26.89"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "53.77",
+        "spot_price": "26.89"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "53.77",
+        "spot_price": "26.89"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "69.32",
+        "spot_price": "34.66"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "53.77",
+    "serverless_price": "0",
+    "serverless_spot_price": "0",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "NVIDIA",
+    "display_name": null,
+    "supported_os": [
+      "24.04.cuda13.2.cc",
+      "24.04.cuda13.4.cc",
+      "26.04.cuda13.2.cc",
+      "26.04.cuda13.4.cc"
+    ]
+  },
+  {
+    "best_for": [
+      "Confidential Computing",
+      "Secure Workloads"
+    ],
+    "cpu": {
+      "description": "60 CPU (INTEL XEON)",
+      "number_of_cores": 60,
+      "model": "INTEL XEON"
+    },
+    "deploy_warning": "Blackwell: Use \"Ubuntu 24.04 + CUDA 12.8 Open\" image type or install NVIDIA open drivers manually",
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "2x B200 CC SXM6 180GB",
+      "number_of_gpus": 2
+    },
+    "gpu_memory": {
+      "description": "360GB GPU RAM",
+      "size_in_gigabytes": 360
+    },
+    "id": "e5bf7632-792d-450c-98d5-c46f9ec6bfab",
+    "instance_type": "2B200.60V.CC.INTEL",
+    "memory": {
+      "description": "340GB RAM",
+      "size_in_gigabytes": 340
+    },
+    "model": "B200 CC",
+    "name": "B200 CC SXM6 180GB",
+    "p2p": "900 GB/s",
+    "price_per_hour": "20.58",
+    "spot_price": "10.29",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "20.58",
+        "spot_price": "10.29"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "20.58",
+        "spot_price": "10.29"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "20.58",
+        "spot_price": "10.29"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "20.58",
+        "spot_price": "10.29"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "20.58",
+    "serverless_price": "0",
+    "serverless_spot_price": "0",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "NVIDIA",
+    "display_name": null,
+    "supported_os": [
+      "24.04.cuda13.2.cc",
+      "24.04.cuda13.4.cc",
+      "26.04.cuda13.2.cc",
+      "26.04.cuda13.4.cc"
+    ]
+  },
+  {
+    "best_for": [
+      "Confidential Computing",
+      "Secure Workloads"
+    ],
+    "cpu": {
+      "description": "4 CPU",
+      "number_of_cores": 4
+    },
+    "deploy_warning": null,
+    "description": "Dedicated Hardware Instance",
+    "gpu": {
+      "description": "",
+      "number_of_gpus": 0
+    },
+    "gpu_memory": {
+      "description": "",
+      "size_in_gigabytes": 0
+    },
+    "id": "a8af808f-b851-4432-84a2-98cc92b532b9",
+    "instance_type": "CPU.4V.16G.CC",
+    "memory": {
+      "description": "16GB RAM",
+      "size_in_gigabytes": 16
+    },
+    "model": "CPU Node CC",
+    "name": "AMD EPYC CC",
+    "p2p": null,
+    "price_per_hour": "0.04896",
+    "spot_price": "0.01958",
+    "location_prices": [
+      {
+        "location_code": "FIN-01",
+        "price_per_hour": "0.04896",
+        "spot_price": "0.01958"
+      },
+      {
+        "location_code": "FIN-02",
+        "price_per_hour": "0.04896",
+        "spot_price": "0.01958"
+      },
+      {
+        "location_code": "FIN-03",
+        "price_per_hour": "0.04896",
+        "spot_price": "0.01958"
+      },
+      {
+        "location_code": "us-southwest-1",
+        "price_per_hour": "0.04896",
+        "spot_price": "0.01958"
+      }
+    ],
+    "dynamic_price": null,
+    "max_dynamic_price": "0.04896",
+    "serverless_price": "0",
+    "serverless_spot_price": "0",
+    "storage": {
+      "description": "dynamic"
+    },
+    "currency": "usd",
+    "manufacturer": "AMD",
+    "display_name": "Rome/Milan",
+    "supported_os": [
+      "26.04.cuda13.2.cc"
+    ]
+  }
+]

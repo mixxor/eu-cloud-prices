@@ -52,11 +52,21 @@ Data source for [eucloudcost.com](https://www.eucloudcost.com)
 
 ## Automated updates
 
-Seven providers are refreshed automatically every Friday by
-[`.github/workflows/fetch-prices.yml`](.github/workflows/fetch-prices.yml):
-`aws`, `azure`, `gcp`, `ovh`, `scaleway`, `stackit`, `atlanticcloud`. They are
-the providers with public, unauthenticated pricing data. Every other provider
-file is maintained by hand and is never written to by automation.
+Seventeen providers are refreshed automatically every Friday by
+[`.github/workflows/fetch-prices.yml`](.github/workflows/fetch-prices.yml).
+They are the providers with public, unauthenticated pricing data. Every other
+provider file is maintained by hand and is never written to by automation.
+
+| Source | Providers |
+|---|---|
+| Public pricing API | `aws`, `azure`, `ovh`, `scaleway`, `stackit`, `atlanticcloud`, `tcloud`, `exoscale`, `nws`, `webdock`, `verda`, `metalstack`, `cleura` |
+| Data embedded in the provider's own price pages | `gcp`, `netcup`, `contabo` |
+| Official price list published as Markdown | `ionos` |
+
+A fetcher owns `instances` (and `gpu_instances` where the file has that list)
+plus the bookkeeping keys (`fetched_at`, `source`, `source_url`, `manual`,
+`unknown_plan_codes`). Everything else in a file — load balancer, storage,
+egress, control plane, notes — stays hand-maintained and survives every run.
 
 `gcp` reads Google's public pricing pages on cloud.google.com (general-purpose,
 compute-optimized, memory-optimized). Those pages embed the tables for every
@@ -139,6 +149,36 @@ hourly price because VPS are billed monthly. Older VPS generations still in
 the catalog and local-zone plans are skipped. VPS are not Public Cloud
 instances and cannot be Managed Kubernetes worker nodes, so anything that
 prices an OVH cluster has to leave `category: "vps"` out.
+
+**Some providers publish prices but not shapes.** `exoscale` publishes a
+price per size name and nothing else; `cleura` and `ionos` publish unit rates
+per vCPU and per GB of RAM; `metalstack` publishes physical cores where this
+dataset records threads. For these the specs live in a hand-kept map under
+`scripts/fetchers/data/` (`exoscale_flavors.json`, `cleura_flavors.json`,
+`ionos_flavors.json`, `metalstack_flavors.json`, `webdock_profiles.json`) and
+only the price comes from upstream — the same arrangement as OVH. An upstream
+item with no map entry is listed in `unknown_plan_codes`, never guessed.
+Adding a size means adding its specs to the map.
+
+**Upstream's own monthly figure is ignored when it assumes 720 hours.** `nws`,
+`cleura` and `metalstack` quote a month of 720 hours. Their fetchers take the
+hourly rate and multiply by 730 like everyone else's.
+
+**netcup prices include the IPv4 address.** The plan cards carry the net price
+without IPv4; the product pages carry the net IPv4 option price. The fetcher
+adds the two for every line that does not already include an IPv4 address
+(vGPU does), because that is the configuration a customer gets by default.
+It reads one product page per line and applies that line's IPv4 price to all
+of its plans.
+
+**contabo product ids are discovered on every run.** The catalog endpoints
+take opaque CMS ids that can change, so the fetcher reads them from the two
+VPS pages each time. A plan shown with a crossed-out previous price fails the
+fetch instead of publishing a promotional price.
+
+**GPU lists are gated too.** The plausibility gate checks `gpu_instances` with
+the same rules as `instances`, and counts each list on its own so an emptied
+GPU list cannot hide behind an intact regular one.
 
 **Component checks.** Besides `instances`, the gate inspects
 `control_plane_cost` and the `load_balancer`, `block_storage`,

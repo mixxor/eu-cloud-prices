@@ -275,8 +275,15 @@
     },
     "object_storage": {
       "type": "object",
-      "required": ["price_per_gb_monthly"],
+      "anyOf": [
+        { "required": ["price_per_gb_monthly"] },
+        { "required": ["available"], "properties": { "available": { "const": false } } }
+      ],
       "properties": {
+        "available": {
+          "type": "boolean",
+          "description": "false when the provider has no object storage offer; price_per_gb_monthly may then be omitted"
+        },
         "price_per_gb_monthly": {
           "type": "number",
           "minimum": 0,

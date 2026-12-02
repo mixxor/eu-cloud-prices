@@ -1,0 +1,27 @@
+{
+  "profiles": {
+    "vps-xeon-essential-2025": {
+      "id": "essential",
+      "disk_type": "ssd",
+      "category": "standard",
+      "bandwidth_tb": 1
+    },
+    "vps-epyc-advanced-2025": {
+      "id": "advanced",
+      "disk_type": "nvme",
+      "category": "standard",
+      "bandwidth_tb": 1
+    },
+    "vps-epyc-pro-2025": {
+      "id": "pro",
+      "disk_type": "nvme",
+      "category": "standard",
+      "bandwidth_tb": 7
+    }
+  },
+  "excluded": {
+    "wp-starter-2026": "not one of the three VPS plans (Essential, Advanced, Pro) on webdock.io/pricing",
+    "wp-business-2026": "not one of the three VPS plans (Essential, Advanced, Pro) on webdock.io/pricing",
+    "wp-pro-2026": "not one of the three VPS plans (Essential, Advanced, Pro) on webdock.io/pricing"
+  }
+}

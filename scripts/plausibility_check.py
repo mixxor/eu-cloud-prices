@@ -207,24 +207,48 @@ def is_fetched_at_only(old: dict, new: dict) -> bool:
            {k: v for k, v in new.items() if k != "fetched_at"}
 
 
+#: The lists that hold priced instances, with the noun used in count findings.
+INSTANCE_LISTS = (("instances", "instance"), ("gpu_instances", "GPU instance"))
+
+
+def _instances_by_id(payload: dict) -> dict[str, dict]:
+    """Every priced instance of a file keyed by id: ``instances`` plus ``gpu_instances``.
+
+    Fetchers that publish GPU flavors in their own list must not get them past
+    the gate unchecked. A GPU id that collides with a regular one is keyed
+    ``gpu:<id>`` so neither entry hides the other.
+    """
+    by_id = {i["id"]: i for i in payload.get("instances") or []}
+    for inst in payload.get("gpu_instances") or []:
+        iid = inst["id"]
+        by_id[f"gpu:{iid}" if iid in by_id else iid] = inst
+    return by_id
+
+
 def compare(name: str, old: dict, new: dict) -> list[Finding]:
     findings: list[Finding] = []
-    old_instances = {i["id"]: i for i in old.get("instances", [])}
-    new_instances = {i["id"]: i for i in new.get("instances", [])}
 
-    if not new_instances:
+    if not new.get("instances"):
         findings.append(Finding(name, "hard", "empty", "new file has zero instances"))
         return findings
 
-    # instance count
-    if old_instances:
-        drop_pct = (len(old_instances) - len(new_instances)) / len(old_instances) * 100
-        limit = _threshold(name, "MAX_COUNT_DROP_PCT", MAX_COUNT_DROP_PCT)
+    # instance count, per list: a GPU list that empties out must not be
+    # diluted by an intact (and usually longer) regular list, or vice versa.
+    limit = _threshold(name, "MAX_COUNT_DROP_PCT", MAX_COUNT_DROP_PCT)
+    for key, noun in INSTANCE_LISTS:
+        old_count = len({i["id"] for i in old.get(key) or []})
+        new_count = len({i["id"] for i in new.get(key) or []})
+        if not old_count:
+            continue
+        drop_pct = (old_count - new_count) / old_count * 100
         if drop_pct > limit:
             findings.append(Finding(
                 name, "hard", "count_drop",
-                f"instance count fell {drop_pct:.1f}% ({len(old_instances)} -> {len(new_instances)}), limit {limit}%",
+                f"{noun} count fell {drop_pct:.1f}% ({old_count} -> {new_count}), limit {limit}%",
             ))
+
+    old_instances = _instances_by_id(old)
+    new_instances = _instances_by_id(new)
 
     # price sanity: price_monthly is mandatory; price_hourly is checked the
     # same way but may be absent.
