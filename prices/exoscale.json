@@ -1,8 +1,8 @@
 {
   "provider": "exoscale",
-  "fetched_at": "2026-05-20T00:00:00.000Z",
-  "source": "static",
-  "manual": true,
+  "fetched_at": "2026-12-02T10:28:27Z",
+  "source": "https://portal.exoscale.com/api/pricing/opencompute",
+  "manual": false,
   "control_plane_cost": 40.15,
   "instances": [
     {
@@ -344,5 +344,37 @@
     "type": "SOS (Simple Object Storage)",
     "min_object_size_kb": 128,
     "notes": "Tiered pricing: €0.02/GB up to 512TiB, cheaper for larger volumes. 128KB minimum object billing."
-  }
+  },
+  "source_url": "https://portal.exoscale.com/api/pricing/opencompute",
+  "unknown_plan_codes": [
+    "running_colossus",
+    "running_cpu_colossus",
+    "running_cpu_titan48c",
+    "running_gpu2_huge",
+    "running_gpu2_large",
+    "running_gpu2_medium",
+    "running_gpu2_small",
+    "running_gpu3080ti_large",
+    "running_gpu3080ti_medium",
+    "running_gpu3080ti_small",
+    "running_gpu3_huge",
+    "running_gpu3_large",
+    "running_gpu3_medium",
+    "running_gpu3_small",
+    "running_gpu_huge",
+    "running_gpu_large",
+    "running_gpu_medium",
+    "running_gpu_small",
+    "running_gpua30_huge",
+    "running_gpua30_large",
+    "running_gpua30_medium",
+    "running_gpua30_small",
+    "running_gpua5000_large",
+    "running_gpua5000_medium",
+    "running_gpua5000_small",
+    "running_gpurtx6000pro_huge",
+    "running_gpurtx6000pro_large",
+    "running_gpurtx6000pro_medium",
+    "running_gpurtx6000pro_small"
+  ]
 }
