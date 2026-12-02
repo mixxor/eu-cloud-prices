@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-11-28T12:34:56Z",
-  "build_timestamp": "2026-11-28T12:43:43.557Z",
+  "last_updated": "2026-12-02T00:00:00.000Z",
+  "build_timestamp": "2026-12-02T10:18:53.607Z",
   "providers": {
     "arubacloud": {
       "provider": "arubacloud",
@@ -30625,9 +30625,9 @@
     },
     "hetzner": {
       "provider": "hetzner",
-      "fetched_at": "2026-10-12T00:00:00.000Z",
+      "fetched_at": "2026-12-02T00:00:00.000Z",
       "vat_included": false,
-      "source": "https://docs.hetzner.com/general/infrastructure-and-availability/price-adjustment/",
+      "source": "https://www.hetzner.com/cloud/",
       "manual": true,
       "instances": [
         {
@@ -30925,15 +30925,15 @@
       },
       "egress": {
         "free_tb": 20,
-        "price_per_gb_overage": 0.01
+        "price_per_gb_overage": 0.001
       },
       "object_storage": {
-        "price_per_gb_monthly": 0.0087,
+        "price_per_gb_monthly": 0.0064,
         "base_monthly": 6.49,
         "included_storage_tb": 1,
         "included_egress_tb": 1,
         "type": "S3-compatible",
-        "notes": "€6.49/month base includes 1TB storage + 1TB egress. Overage per GB derived from the former gross figures (/1.19); excl. VAT."
+        "notes": "€6.49/month base includes 1TB storage + 1TB egress. Above that €0.0087 per TB-hour (about €6.35 per TB-month at 730 h, i.e. €0.0064 per GB-month) and €1.00 per TB egress; excl. VAT. Read from hetzner.com/storage/object-storage on 2026-12-02."
       },
       "certifications": [
         "ISO 27001",
@@ -30941,7 +30941,7 @@
         "KRITIS-V / NIS-2",
         "PCI DSS v4.0"
       ],
-      "notes": "All prices EUR excl. VAT and excl. Primary IPv4 (see primary_ip), DE/FI locations, as in effect since 2026-06-15. CPX11-CPX51 removed: US-only. CPX12 and load balancer/volume/object storage values converted from the former gross figures (/1.19), not yet re-read from an official page. Set HETZNER_API_TOKEN env var for live data.",
+      "notes": "All prices EUR excl. VAT and excl. Primary IPv4 (see primary_ip), German locations (FSN1/NBG1), as in effect since 2026-06-15. All 20 plans, the LB11 load balancer, object storage and traffic overage (€1.00 per TB in the EU) re-read from hetzner.com on 2026-12-02; the site shows plan prices incl. IPv4 (+0.50). Not modelled: since 2026-11-10 CPX and CCX are about 15% cheaper at HEL1 for new orders (e.g. CPX22 16.49, CCX13 36.49 net), and the new CPX02 plan (1 vCPU / 1 GB). On 2026-12-02 hetzner.com flagged all CX and CAX plans as not available. CPX11-CPX51 removed: US-only. Volume and snapshot prices converted from the former gross figures (/1.19), not yet re-read from an official page. Set HETZNER_API_TOKEN env var for live data.",
       "source_url": "https://www.hetzner.com/cloud/"
     },
     "hikube": {
@@ -33997,7 +33997,7 @@
           "currency": "EUR",
           "architecture": "x86",
           "location": "de-muc",
-          "category": "network-optimized",
+          "category": "metal",
           "type": "bare-metal",
           "notes": "Dedicated bare-metal server, not shared VM"
         },
@@ -34013,7 +34013,7 @@
           "currency": "EUR",
           "architecture": "x86",
           "location": "de-muc",
-          "category": "compute-optimized",
+          "category": "metal",
           "type": "bare-metal",
           "notes": "Dedicated bare-metal server, not shared VM"
         },
@@ -34029,7 +34029,7 @@
           "currency": "EUR",
           "architecture": "x86",
           "location": "de-muc",
-          "category": "compute-optimized",
+          "category": "metal",
           "type": "bare-metal",
           "notes": "Dedicated bare-metal server, not shared VM"
         }
@@ -46890,7 +46890,7 @@
           "currency": "EUR",
           "architecture": "x86",
           "location": "dk",
-          "category": "essential",
+          "category": "standard",
           "bandwidth_tb": 1
         },
         {
