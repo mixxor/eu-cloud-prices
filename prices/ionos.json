@@ -1,9 +1,9 @@
 {
   "provider": "ionos",
-  "fetched_at": "2026-10-12T00:00:00.000Z",
-  "source": "static",
-  "source_url": "https://cloud.ionos.de/managed-kubernetes",
-  "manual": true,
+  "fetched_at": "2026-12-02T10:28:37Z",
+  "source": "https://docs.ionos.com/cloud/support/general-information/price-list/ionos-cloud-gmbh-de.md",
+  "source_url": "https://docs.ionos.com/cloud/support/general-information/price-list/ionos-cloud-gmbh-de.md",
+  "manual": false,
   "control_plane_cost": 0,
   "pricing_model": "component-based",
   "component_pricing": {
@@ -397,5 +397,6 @@
     "egress_price_per_gb": 0.03,
     "type": "S3-compatible",
     "notes": "€0.007/GB per 30 days. Bucket egress billed as regular outbound traffic. API calls free."
-  }
+  },
+  "unknown_plan_codes": []
 }
