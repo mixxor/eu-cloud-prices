@@ -816,3 +816,79 @@ def test_component_findings_reach_the_report_json_and_exit_code(tmp_path):
     assert pc.main(["--prices-dir", str(prices), "--json-out", str(out), "--report", str(report)]) == 1
     assert json.loads(out.read_text())["alpha"] == {"hard": 1, "soft": 0, "blocked": True}
     assert "component_price_missing" in report.read_text()
+
+
+# --- gpu_instances are gated like instances -------------------------------
+
+def _gpu(iid, monthly, **extra):
+    return {"id": iid, "price_monthly": monthly, "currency": "EUR", **extra}
+
+
+_CPU = [{"id": "c1", "price_monthly": 5.0, "currency": "EUR"}]
+
+
+def test_a_gpu_price_jump_is_hard():
+    old = _file(_CPU, gpu_instances=[_gpu("g1", 1000.0)])
+    new = _file(_CPU, gpu_instances=[_gpu("g1", 1600.0)])
+    findings = pc.compare("p", old, new)
+    assert _hard(findings) == ["price_jump"]
+    assert "g1: price_monthly 1000.0 -> 1600.0" in findings[0].message
+
+
+def test_a_gpu_price_move_below_the_jump_factor_is_clean():
+    old = _file(_CPU, gpu_instances=[_gpu("g1", 1000.0)])
+    new = _file(_CPU, gpu_instances=[_gpu("g1", 1160.0)])
+    assert pc.compare("p", old, new) == []
+
+
+@pytest.mark.parametrize("bad", [0, -1.0, None])
+def test_a_gpu_instance_with_a_bad_price_is_hard(bad):
+    new = _file(_CPU, gpu_instances=[_gpu("g1", bad)])
+    assert "bad_price" in _hard(pc.compare("p", _file(_CPU), new))
+
+
+def test_the_gpu_list_emptying_is_hard_even_when_the_regular_list_is_intact():
+    cpus = [{"id": f"c{i}", "price_monthly": 5.0} for i in range(40)]
+    old = _file(cpus, gpu_instances=[_gpu(f"g{i}", 100.0) for i in range(5)])
+    new = _file(cpus, gpu_instances=[])
+    findings = pc.compare("p", old, new)
+    assert _hard(findings) == ["count_drop"]
+    assert "GPU instance count fell 100.0% (5 -> 0)" in findings[0].message
+
+
+def test_a_regular_list_drop_is_not_diluted_by_an_intact_gpu_list():
+    gpus = [_gpu(f"g{i}", 100.0) for i in range(60)]
+    old = _file([{"id": f"c{i}", "price_monthly": 5.0} for i in range(10)], gpu_instances=gpus)
+    new = _file([{"id": f"c{i}", "price_monthly": 5.0} for i in range(7)], gpu_instances=gpus)
+    findings = pc.compare("p", old, new)
+    assert _hard(findings) == ["count_drop"]
+    assert findings[0].message.startswith("instance count fell 30.0% (10 -> 7)")
+
+
+def test_gpu_id_churn_and_spec_drift_are_reported():
+    old = _file(_CPU, gpu_instances=[_gpu("g1", 100.0, vcpu=8, ram_gb=64), _gpu("g2", 200.0)])
+    new = _file(_CPU, gpu_instances=[_gpu("g1", 100.0, vcpu=16, ram_gb=64), _gpu("g3", 200.0)])
+    findings = pc.compare("p", old, new)
+    assert _hard(findings) == []
+    assert sorted(_soft(findings)) == ["ids_changed", "spec_drift"]
+    churn = next(f for f in findings if f.code == "ids_changed")
+    assert "added: g3" in churn.message and "removed: g2" in churn.message
+
+
+def test_a_gpu_currency_change_is_hard():
+    old = _file(_CPU, gpu_instances=[_gpu("g1", 100.0)])
+    new = _file(_CPU, gpu_instances=[{**_gpu("g1", 100.0), "currency": "USD"}])
+    assert "currency_change" in _hard(pc.compare("p", old, new))
+
+
+def test_a_gpu_id_equal_to_a_regular_id_does_not_hide_either_entry():
+    old = _file([{"id": "x", "price_monthly": 5.0}], gpu_instances=[_gpu("x", 100.0)])
+    new = _file([{"id": "x", "price_monthly": 5.0}], gpu_instances=[_gpu("x", 300.0)])
+    findings = pc.compare("p", old, new)
+    assert _hard(findings) == ["price_jump"]
+    assert findings[0].message.startswith("gpu:x: price_monthly 100.0 -> 300.0")
+
+
+def test_a_file_with_only_gpu_instances_is_still_reported_as_empty():
+    new = _file([], gpu_instances=[_gpu("g1", 100.0)])
+    assert _hard(pc.compare("p", _file(_CPU), new)) == ["empty"]

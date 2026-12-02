@@ -19,7 +19,7 @@
       "currency": "EUR",
       "architecture": "x86",
       "location": "de-muc",
-      "category": "network-optimized",
+      "category": "metal",
       "type": "bare-metal",
       "notes": "Dedicated bare-metal server, not shared VM"
     },
@@ -35,7 +35,7 @@
       "currency": "EUR",
       "architecture": "x86",
       "location": "de-muc",
-      "category": "compute-optimized",
+      "category": "metal",
       "type": "bare-metal",
       "notes": "Dedicated bare-metal server, not shared VM"
     },
@@ -51,7 +51,7 @@
       "currency": "EUR",
       "architecture": "x86",
       "location": "de-muc",
-      "category": "compute-optimized",
+      "category": "metal",
       "type": "bare-metal",
       "notes": "Dedicated bare-metal server, not shared VM"
     }

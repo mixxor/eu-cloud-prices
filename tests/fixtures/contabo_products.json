@@ -1,0 +1,1671 @@
+{
+ "nBVNdNrsVVaGY1EVksKU5": {
+  "__typename": "Product",
+  "sys": {
+   "id": "nBVNdNrsVVaGY1EVksKU5",
+   "publishedAt": "2026-11-04T16:01:50.554Z"
+  },
+  "promotionsBoxCollection": {
+   "total": 0,
+   "items": []
+  },
+  "description": null,
+  "title": "Cloud VPS 4",
+  "slug": "cloud-vps-core-4",
+  "comboPrice": null,
+  "price": {
+   "EUR": 5.5,
+   "GBP": 5.4,
+   "USD": 6.6
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 20,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "setup": {
+     "EUR": 2,
+     "USD": 2.4,
+     "GBP": 1.95
+    },
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 3,
+    "setup": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    },
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 6,
+    "setup": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    },
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 12,
+    "setup": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    },
+    "discount": {
+     "EUR": 9.9,
+     "USD": 11.88,
+     "GBP": 9.72
+    }
+   },
+   {
+    "length": 24,
+    "setup": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    },
+    "discount": {
+     "EUR": 26.4,
+     "USD": 31.68,
+     "GBP": 25.92
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Fast, affordable VPS: 4 vCPU Cores, 8 GB RAM, 100 GB SSD, 1 Snapshot, unlimited Traffic. Affordable cloud hosting across EU, US, UK, Australia & Asia."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "4 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "8 GB RAM",
+     "value": null,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "100 GB SSD",
+     "value": 100,
+     "type": "storage",
+     "showCatTitle": null,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "1 Snapshot",
+     "value": 1,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "200 Mbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "5ccMShMvQylyVL6Wk3gmRL": {
+  "__typename": "Product",
+  "sys": {
+   "id": "5ccMShMvQylyVL6Wk3gmRL",
+   "publishedAt": "2026-11-04T08:32:35.676Z"
+  },
+  "description": null,
+  "title": "Cloud VPS 6",
+  "slug": "cloud-vps-core-6",
+  "comboPrice": null,
+  "price": {
+   "EUR": 7.5,
+   "GBP": 7.35,
+   "USD": 9
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 30,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 13.5,
+     "GBP": 13.23,
+     "USD": 16.2
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 36,
+     "GBP": 35.28,
+     "USD": 43.2
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Fast, affordable VPS: 6 vCPU Cores, 12 GB RAM, 200 GB SSD, 2 Snapshots, unlimited Traffic. Affordable cloud hosting across EU, US, UK, Australia & Asia."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "6 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "12 GB RAM",
+     "value": null,
+     "type": "ram",
+     "showCatTitle": true,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "200GB SSD / 100GB NVMe",
+     "value": 200,
+     "type": "storage",
+     "showCatTitle": false,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "2 Snapshots",
+     "value": null,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "300 Mbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "promotionsBoxCollection": {
+   "total": 1,
+   "items": [
+    {
+     "sys": {
+      "id": "4p6spZuZ9qXZRf7axqmjKq"
+     },
+     "svg": null,
+     "backgroundColor": "#0978C3",
+     "slug": "no-setup-fee",
+     "svgColor": null,
+     "text": "No Setup Fee",
+     "textColor": "#ffffff"
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "2I9wdj9tVIc3UxhSr12GlA": {
+  "__typename": "Product",
+  "sys": {
+   "id": "2I9wdj9tVIc3UxhSr12GlA",
+   "publishedAt": "2026-11-04T08:32:35.627Z"
+  },
+  "description": null,
+  "title": "Cloud VPS 8",
+  "slug": "cloud-vps-core-8",
+  "comboPrice": null,
+  "price": {
+   "EUR": 14,
+   "GBP": 13.7,
+   "USD": 16.8
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 55,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 25.2,
+     "GBP": 24.66,
+     "USD": 30.24
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 67.2,
+     "GBP": 65.76,
+     "USD": 80.64
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Fast, affordable VPS: 8 vCPU Cores, 24 GB RAM, 300 GB SSD, 3 Snapshots, unlimited Traffic. Affordable cloud hosting across EU, US, UK, Australia & Asia."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "8 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "24 GB RAM",
+     "value": null,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "300GB SSD / 150GB NVMe",
+     "value": null,
+     "type": "storage",
+     "showCatTitle": false,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "3 Snapshots",
+     "value": 3,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "600 Mbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "promotionsBoxCollection": {
+   "total": 1,
+   "items": [
+    {
+     "sys": {
+      "id": "4p6spZuZ9qXZRf7axqmjKq"
+     },
+     "svg": null,
+     "backgroundColor": "#0978C3",
+     "slug": "no-setup-fee",
+     "svgColor": null,
+     "text": "No Setup Fee",
+     "textColor": "#ffffff"
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "7I2rqtRGnM1KvlrPNAEZTR": {
+  "__typename": "Product",
+  "sys": {
+   "id": "7I2rqtRGnM1KvlrPNAEZTR",
+   "publishedAt": "2026-11-04T08:32:35.702Z"
+  },
+  "description": null,
+  "title": "Cloud VPS 12",
+  "slug": "cloud-vps-core-12",
+  "comboPrice": null,
+  "price": {
+   "EUR": 25,
+   "GBP": 24.4,
+   "USD": 30
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 75,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 45,
+     "GBP": 43.92,
+     "USD": 54
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 120,
+     "GBP": 117.12,
+     "USD": 144
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Fast, affordable VPS: 12 vCPU Cores, 48 GB RAM, 400 GB SSD, 3 Snapshots, unlimited Traffic. Affordable cloud hosting across EU, US, UK, Australia & Asia."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "12 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": true,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "48 GB RAM",
+     "value": null,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "400GB SSD / 200GB NVMe",
+     "value": 400,
+     "type": "storage",
+     "showCatTitle": true,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "3 Snapshots",
+     "value": 3,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "800 Mbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "promotionsBoxCollection": {
+   "total": 1,
+   "items": [
+    {
+     "sys": {
+      "id": "4p6spZuZ9qXZRf7axqmjKq"
+     },
+     "svg": null,
+     "backgroundColor": "#0978C3",
+     "slug": "no-setup-fee",
+     "svgColor": null,
+     "text": "No Setup Fee",
+     "textColor": "#ffffff"
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "5neCku5MyuvZhncFzLx8Tq": {
+  "__typename": "Product",
+  "sys": {
+   "id": "5neCku5MyuvZhncFzLx8Tq",
+   "publishedAt": "2026-11-04T08:32:35.650Z"
+  },
+  "description": null,
+  "title": "Cloud VPS 16",
+  "slug": "cloud-vps-core-16",
+  "comboPrice": null,
+  "price": {
+   "EUR": 37,
+   "GBP": 36,
+   "USD": 44.5
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 95,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 66.6,
+     "GBP": 64.8,
+     "USD": 80.1
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 177.6,
+     "GBP": 172.8,
+     "USD": 213.6
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Fast, affordable VPS: 16 vCPU Cores, 64 GB RAM, 500 GB SSD, 3 Snapshots, unlimited Traffic. Affordable cloud hosting across EU, US, UK, Australia & Asia."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "16 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": true,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "64 GB RAM",
+     "value": 64,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "500GB SSD / 250GB NVMe",
+     "value": 500,
+     "type": "storage",
+     "showCatTitle": null,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "3 Snapshots",
+     "value": 3,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "1 Gbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "promotionsBoxCollection": {
+   "total": 1,
+   "items": [
+    {
+     "sys": {
+      "id": "4p6spZuZ9qXZRf7axqmjKq"
+     },
+     "svg": null,
+     "backgroundColor": "#0978C3",
+     "slug": "no-setup-fee",
+     "svgColor": null,
+     "text": "No Setup Fee",
+     "textColor": "#ffffff"
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "6b7tsnH2OUoCy92rx8R38x": {
+  "__typename": "Product",
+  "sys": {
+   "id": "6b7tsnH2OUoCy92rx8R38x",
+   "publishedAt": "2026-11-04T08:32:35.726Z"
+  },
+  "description": null,
+  "title": "Cloud VPS 18",
+  "slug": "cloud-vps-core-18",
+  "comboPrice": null,
+  "price": {
+   "EUR": 49,
+   "GBP": 47.7,
+   "USD": 58.8
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 115,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 88.2,
+     "GBP": 85.86,
+     "USD": 105.84
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 235.2,
+     "GBP": 228.96,
+     "USD": 282.24
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Fast, affordable VPS: 18 vCPU Cores, 96 GB RAM, 600 GB SSD, 3 Snapshots, unlimited Traffic. Affordable cloud hosting across EU, US, UK, Australia & Asia."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "18 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": true,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "96 GB RAM",
+     "value": 96,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "600GB SSD / 300GB NVMe",
+     "value": null,
+     "type": "storage",
+     "showCatTitle": null,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "3 Snapshots",
+     "value": 3,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "1 Gbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "promotionsBoxCollection": {
+   "total": 1,
+   "items": [
+    {
+     "sys": {
+      "id": "4p6spZuZ9qXZRf7axqmjKq"
+     },
+     "svg": null,
+     "backgroundColor": "#0978C3",
+     "slug": "no-setup-fee",
+     "svgColor": null,
+     "text": "No Setup Fee",
+     "textColor": "#ffffff"
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "zRSkzYKtZny07ferfUJXw": {
+  "__typename": "Product",
+  "sys": {
+   "id": "zRSkzYKtZny07ferfUJXw",
+   "publishedAt": "2026-07-31T12:33:13.034Z"
+  },
+  "promotionsBoxCollection": {
+   "total": 0,
+   "items": []
+  },
+  "description": null,
+  "title": "Cloud VPS Plus 4",
+  "slug": "cloud-vps-plus-4",
+  "comboPrice": null,
+  "price": {
+   "EUR": 13.5,
+   "GBP": 13,
+   "USD": 16.25
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 40,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "GBP": 0,
+     "USD": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 24.3,
+     "GBP": 23.4,
+     "USD": 29.25
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 64.8,
+     "GBP": 62.4,
+     "USD": 78
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Best-performance VPS on latest-gen AMD EPYC: 4 vCPU, 8 GB RAM, 150 GB NVMe and high bandwidth."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "4 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": "AMD EPYC",
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "8 GB RAM",
+     "value": null,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "150 GB NVMe",
+     "value": 150,
+     "type": "storage",
+     "showCatTitle": true,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "5 Snapshots",
+     "value": 5,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "500 Mbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "6BLLUnZRsCv7ieqaWRwbNc": {
+  "__typename": "Product",
+  "sys": {
+   "id": "6BLLUnZRsCv7ieqaWRwbNc",
+   "publishedAt": "2026-07-15T07:05:31.676Z"
+  },
+  "promotionsBoxCollection": {
+   "total": 0,
+   "items": []
+  },
+  "description": null,
+  "title": "Cloud VPS Plus 6",
+  "slug": "cloud-vps-plus-6",
+  "comboPrice": null,
+  "price": {
+   "EUR": 19,
+   "GBP": 18.25,
+   "USD": 23
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 60,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 34.2,
+     "USD": 41.4,
+     "GBP": 32.85
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 91.2,
+     "USD": 110.4,
+     "GBP": 87.6
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Best-performance VPS on latest-gen AMD EPYC: 6 vCPU, 12 GB RAM, 300 GB NVMe and high bandwidth."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "6 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": "AMD EPYC",
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "12 GB RAM",
+     "value": null,
+     "type": "ram",
+     "showCatTitle": true,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "300 GB NVMe",
+     "value": 300,
+     "type": "storage",
+     "showCatTitle": true,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "5 Snapshots",
+     "value": 5,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "500 Mbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "3BNWVkJxbxqfZRgloqBBBM": {
+  "__typename": "Product",
+  "sys": {
+   "id": "3BNWVkJxbxqfZRgloqBBBM",
+   "publishedAt": "2026-07-15T07:05:35.302Z"
+  },
+  "promotionsBoxCollection": {
+   "total": 0,
+   "items": []
+  },
+  "description": null,
+  "title": "Cloud VPS Plus 8",
+  "slug": "cloud-vps-plus-8",
+  "comboPrice": null,
+  "price": {
+   "EUR": 35,
+   "USD": 42,
+   "GBP": 33.75
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 95,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 63,
+     "USD": 75.6,
+     "GBP": 60.75
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 168,
+     "USD": 201.6,
+     "GBP": 162
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Best-performance VPS on latest-gen AMD EPYC: 8 vCPU, 24 GB RAM, 450 GB NVMe and high bandwidth."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "8 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": "AMD EPYC",
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "24 GB RAM",
+     "value": null,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "450 GB NVMe ",
+     "value": 450,
+     "type": "storage",
+     "showCatTitle": true,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "5 Snapshots",
+     "value": 5,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "1 Gbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "1ZPFIKIewVIoXZo5XxdnFK": {
+  "__typename": "Product",
+  "sys": {
+   "id": "1ZPFIKIewVIoXZo5XxdnFK",
+   "publishedAt": "2026-07-15T07:06:40.690Z"
+  },
+  "promotionsBoxCollection": {
+   "total": 0,
+   "items": []
+  },
+  "description": null,
+  "title": "Cloud VPS Plus 12",
+  "slug": "cloud-vps-plus-12",
+  "comboPrice": null,
+  "price": {
+   "EUR": 59,
+   "USD": 71,
+   "GBP": 56.75
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 120,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 106.2,
+     "USD": 127.8,
+     "GBP": 102.15
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 283.2,
+     "USD": 340.8,
+     "GBP": 272.4
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Best-performance VPS on latest-gen AMD EPYC: 12 vCPU, 48 GB RAM, 600 GB NVMe and high bandwidth."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "12 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": "AMD EPYC",
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "48 GB RAM",
+     "value": null,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "600 GB NVMe",
+     "value": 600,
+     "type": "storage",
+     "showCatTitle": true,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "5 Snapshots",
+     "value": 5,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "1 Gbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "yTFQjMdNlPVCKxycnBdRS": {
+  "__typename": "Product",
+  "sys": {
+   "id": "yTFQjMdNlPVCKxycnBdRS",
+   "publishedAt": "2026-07-15T07:06:44.084Z"
+  },
+  "promotionsBoxCollection": {
+   "total": 0,
+   "items": []
+  },
+  "description": null,
+  "title": "Cloud VPS Plus 16",
+  "slug": "cloud-vps-plus-16",
+  "comboPrice": null,
+  "price": {
+   "EUR": 79,
+   "USD": 95,
+   "GBP": 76
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 150,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 142.2,
+     "USD": 171,
+     "GBP": 136.8
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 379.2,
+     "USD": 456,
+     "GBP": 364.8
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Best-performance VPS on latest-gen AMD EPYC: 16 vCPU, 64 GB RAM, 750 GB NVMe and high bandwidth."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "16 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": "AMD EPYC",
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "64 GB RAM",
+     "value": 64,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "750 GB NVMe",
+     "value": null,
+     "type": "storage",
+     "showCatTitle": true,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "5 Snapshots",
+     "value": 5,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "1 Gbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ },
+ "5AiX1PYnW3x4cwnsYLSTcu": {
+  "__typename": "Product",
+  "sys": {
+   "id": "5AiX1PYnW3x4cwnsYLSTcu",
+   "publishedAt": "2026-07-15T07:06:48.125Z"
+  },
+  "promotionsBoxCollection": {
+   "total": 0,
+   "items": []
+  },
+  "description": null,
+  "title": "Cloud VPS Plus 18",
+  "slug": "cloud-vps-plus-18",
+  "comboPrice": null,
+  "price": {
+   "EUR": 99,
+   "USD": 119,
+   "GBP": 95
+  },
+  "productBoxPrice": null,
+  "previousPrice": null,
+  "commissionEur": 170,
+  "type": "vps",
+  "periods": [
+   {
+    "length": 1,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 3,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 6,
+    "discount": {
+     "EUR": 0,
+     "USD": 0,
+     "GBP": 0
+    }
+   },
+   {
+    "length": 12,
+    "discount": {
+     "EUR": 178.2,
+     "USD": 214.2,
+     "GBP": 171
+    }
+   },
+   {
+    "length": 24,
+    "discount": {
+     "EUR": 475.2,
+     "USD": 571.2,
+     "GBP": 456
+    }
+   }
+  ],
+  "featured": null,
+  "optionalAddOns": null,
+  "unavailable": null,
+  "outOfStock": null,
+  "seo": {
+   "description": "Best-performance VPS on latest-gen AMD EPYC: 18 vCPU, 96 GB RAM, 900 GB NVMe and high bandwidth."
+  },
+  "priceLegalText": {
+   "__typename": "Snippet",
+   "string": "for the first {selectedTerm} months",
+   "slug": "legal-price-text-for-period-discounts"
+  },
+  "specsCollection": {
+   "total": 6,
+   "items": [
+    {
+     "title": "18 vCPU Cores",
+     "value": null,
+     "type": "cpu",
+     "showCatTitle": null,
+     "subtitle": "AMD EPYC",
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "96 GB RAM",
+     "value": 96,
+     "type": "ram",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "900 GB NVMe",
+     "value": null,
+     "type": "storage",
+     "showCatTitle": false,
+     "subtitle": "More storage available",
+     "hideOnConfirmation": true
+    },
+    {
+     "title": "5 Snapshots",
+     "value": 5,
+     "type": "snapshot",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "1 Gbit/s Port",
+     "value": null,
+     "type": "port",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    },
+    {
+     "title": "Unlimited Traffic*",
+     "value": null,
+     "type": "traffic",
+     "showCatTitle": null,
+     "subtitle": null,
+     "hideOnConfirmation": null
+    }
+   ]
+  },
+  "soldOutNotifyEligible": false
+ }
+}

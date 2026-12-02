@@ -28,6 +28,16 @@ ALLOWED_HOSTS = frozenset({
     "api.scaleway.com",
     "api.atlantic.cloud",
     "pim.api.stackit.cloud",
+    "calculator.otc-service.com",
+    "portal.exoscale.com",
+    "my.nws.netways.de",
+    "api.webdock.io",
+    "api.verda.com",
+    "api.metalstack.cloud",
+    "cleura.com",
+    "www.netcup.com",
+    "contabo.com",
+    "docs.ionos.com",
 })
 
 #: Keys a fetcher is allowed to own. Everything else in an existing price file
@@ -35,7 +45,7 @@ ALLOWED_HOSTS = frozenset({
 FETCHER_OWNED_KEYS = frozenset({
     "provider", "fetched_at", "source", "source_url", "source_zone",
     "source_region", "manual", "instances", "gpu_instances",
-    "eur_usd_rate", "fx",
+    "eur_usd_rate", "fx", "unknown_plan_codes",
 })
 
 
@@ -69,51 +79,60 @@ class _AllowlistEnforcingHTTPRedirectHandler(urllib.request.HTTPRedirectHandler)
         return super().redirect_request(req, fp, code, msg, hdrs, newurl)
 
 
-def http_get_json(url: str, headers: dict | None = None, *, timeout: int = 60) -> dict:
+def _http_request(url: str, headers: dict | None, timeout: int, data: bytes | None = None) -> bytes:
+    """Fetch ``url`` and return the (gunzipped) body. ``data`` makes it a POST."""
     _validate_fetch_url(url)
 
-    req = urllib.request.Request(url, headers={
+    req = urllib.request.Request(url, data=data, headers={
         "User-Agent": USER_AGENT,
         "Accept-Encoding": "gzip, deflate",
         **(headers or {}),
     })
 
     opener = urllib.request.build_opener(_AllowlistEnforcingHTTPRedirectHandler)
+    verb = "GET" if data is None else "POST"
 
     try:
         with opener.open(req, timeout=timeout) as resp:
             raw = resp.read()
             if resp.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
                 raw = gzip.decompress(raw)
-            return json.loads(raw.decode("utf-8"))
+            return raw
     except FetchError:
         raise
     except Exception as exc:  # noqa: BLE001 - upstream failures are all equivalent here
+        raise FetchError(f"{verb} {url} failed: {exc}") from exc
+
+
+def http_get_json(url: str, headers: dict | None = None, *, timeout: int = 60) -> Any:
+    raw = _http_request(url, headers, timeout)
+    try:
+        return json.loads(raw.decode("utf-8"))
+    except ValueError as exc:
         raise FetchError(f"GET {url} failed: {exc}") from exc
 
 
 def http_get_text(url: str, headers: dict | None = None, *, timeout: int = 120) -> str:
     """Like ``http_get_json`` but returns the decoded body as text (HTML pages)."""
-    _validate_fetch_url(url)
-
-    req = urllib.request.Request(url, headers={
-        "User-Agent": USER_AGENT,
-        "Accept-Encoding": "gzip, deflate",
-        **(headers or {}),
-    })
-
-    opener = urllib.request.build_opener(_AllowlistEnforcingHTTPRedirectHandler)
-
+    raw = _http_request(url, headers, timeout)
     try:
-        with opener.open(req, timeout=timeout) as resp:
-            raw = resp.read()
-            if resp.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
-                raw = gzip.decompress(raw)
-            return raw.decode("utf-8")
-    except FetchError:
-        raise
-    except Exception as exc:  # noqa: BLE001 - upstream failures are all equivalent here
+        return raw.decode("utf-8")
+    except ValueError as exc:
         raise FetchError(f"GET {url} failed: {exc}") from exc
+
+
+def http_post_json(url: str, body: Any, headers: dict | None = None, *, timeout: int = 60) -> Any:
+    """POST ``body`` as JSON and return the decoded JSON response (RPC-style APIs)."""
+    raw = _http_request(
+        url,
+        {"Content-Type": "application/json", **(headers or {})},
+        timeout,
+        data=json.dumps(body).encode("utf-8"),
+    )
+    try:
+        return json.loads(raw.decode("utf-8"))
+    except ValueError as exc:
+        raise FetchError(f"POST {url} failed: {exc}") from exc
 
 
 def now_iso() -> str:
@@ -152,5 +171,6 @@ class Context:
 
     prices_dir: Path
     fx: Any = None
-    http_get_json: Callable[..., dict] = field(default=http_get_json)
+    http_get_json: Callable[..., Any] = field(default=http_get_json)
     http_get_text: Callable[..., str] = field(default=http_get_text)
+    http_post_json: Callable[..., Any] = field(default=http_post_json)

@@ -218,3 +218,91 @@ def test_http_get_json_rejects_redirect_to_disallowed_host_with_explicit_port():
 def test_stackit_pim_host_is_allowed():
     assert "pim.api.stackit.cloud" in common.ALLOWED_HOSTS
 
+
+
+@pytest.mark.parametrize("host", [
+    "calculator.otc-service.com",
+    "portal.exoscale.com",
+    "my.nws.netways.de",
+    "api.webdock.io",
+    "api.verda.com",
+    "api.metalstack.cloud",
+    "cleura.com",
+    "www.netcup.com",
+    "contabo.com",
+    "docs.ionos.com",
+])
+def test_hosts_of_the_api_backed_providers_are_allowed(host):
+    assert host in common.ALLOWED_HOSTS
+
+
+class _FakeResponse:
+    def __init__(self, body: bytes, encoding: str | None = None):
+        self._body = body
+        self.headers = {"Content-Encoding": encoding} if encoding else {}
+
+    def read(self) -> bytes:
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def _opener_returning(response, seen: list):
+    opener = mock.Mock()
+
+    def _open(req, timeout=None):
+        seen.append(req)
+        return response
+
+    opener.open.side_effect = _open
+    return opener
+
+
+def test_http_post_json_sends_a_json_body_and_decodes_the_reply():
+    seen: list = []
+    opener = _opener_returning(_FakeResponse(b'{"prices": [1]}'), seen)
+
+    with mock.patch.object(common.urllib.request, "build_opener", return_value=opener):
+        result = common.http_post_json("https://api.metalstack.cloud/x", {})
+
+    assert result == {"prices": [1]}
+    (req,) = seen
+    assert req.get_method() == "POST"
+    assert req.data == b"{}"
+    assert req.get_header("Content-type") == "application/json"
+
+
+def test_http_post_json_rejects_a_host_not_on_the_allowlist():
+    with pytest.raises(common.FetchError, match="not allowed"):
+        common.http_post_json("https://evil.example.com/x", {})
+
+
+def test_http_post_json_names_the_verb_when_the_request_fails():
+    opener = mock.Mock()
+    opener.open.side_effect = OSError("boom")
+
+    with mock.patch.object(common.urllib.request, "build_opener", return_value=opener):
+        with pytest.raises(common.FetchError, match=r"POST https://api\.metalstack\.cloud/x failed: boom"):
+            common.http_post_json("https://api.metalstack.cloud/x", {})
+
+
+def test_http_get_json_gunzips_a_body_sent_without_the_header():
+    import gzip as _gzip
+
+    seen: list = []
+    opener = _opener_returning(_FakeResponse(_gzip.compress(b'[{"a": 1}]')), seen)
+
+    with mock.patch.object(common.urllib.request, "build_opener", return_value=opener):
+        assert common.http_get_json("https://my.nws.netways.de/prices/vms") == [{"a": 1}]
+
+
+def test_http_get_json_turns_a_non_json_body_into_a_fetch_error():
+    opener = _opener_returning(_FakeResponse(b"<html>Just a moment...</html>"), [])
+
+    with mock.patch.object(common.urllib.request, "build_opener", return_value=opener):
+        with pytest.raises(common.FetchError, match=r"GET https://contabo\.com/x failed"):
+            common.http_get_json("https://contabo.com/x")

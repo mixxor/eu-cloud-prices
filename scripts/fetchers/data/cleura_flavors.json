@@ -1,0 +1,38 @@
+{
+  "public-1-1": {
+    "name": "Public 1vCPU 1GB",
+    "vcpu": 1,
+    "ram_gb": 1,
+    "disk_gb": 0,
+    "disk_type": "network",
+    "architecture": "x86",
+    "location": "eu",
+    "category": "standard",
+    "cpu_rate": "generic_purpose_cpu_core",
+    "ram_rate": "ram"
+  },
+  "public-4-8": {
+    "name": "Public 4vCPU 8GB",
+    "vcpu": 4,
+    "ram_gb": 8,
+    "disk_gb": 0,
+    "disk_type": "network",
+    "architecture": "x86",
+    "location": "eu",
+    "category": "standard",
+    "cpu_rate": "generic_purpose_cpu_core",
+    "ram_rate": "ram"
+  },
+  "public-8-16": {
+    "name": "Public 8vCPU 16GB",
+    "vcpu": 8,
+    "ram_gb": 16,
+    "disk_gb": 0,
+    "disk_type": "network",
+    "architecture": "x86",
+    "location": "eu",
+    "category": "standard",
+    "cpu_rate": "generic_purpose_cpu_core",
+    "ram_rate": "ram"
+  }
+}

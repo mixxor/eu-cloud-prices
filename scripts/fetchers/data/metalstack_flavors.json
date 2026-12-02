@@ -1,0 +1,38 @@
+{
+  "n1-medium-x86": {
+    "name": "n1-medium-x86",
+    "vcpu": 16,
+    "ram_gb": 32,
+    "disk_gb": 894,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "location": "de-muc",
+    "category": "metal",
+    "type": "bare-metal",
+    "notes": "Dedicated bare-metal server, not shared VM"
+  },
+  "c1-medium-x86": {
+    "name": "c1-medium-x86",
+    "vcpu": 16,
+    "ram_gb": 128,
+    "disk_gb": 894,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "location": "de-muc",
+    "category": "metal",
+    "type": "bare-metal",
+    "notes": "Dedicated bare-metal server, not shared VM"
+  },
+  "c1-large-x86": {
+    "name": "c1-large-x86",
+    "vcpu": 48,
+    "ram_gb": 192,
+    "disk_gb": 894,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "location": "de-muc",
+    "category": "metal",
+    "type": "bare-metal",
+    "notes": "Dedicated bare-metal server, not shared VM"
+  }
+}
