@@ -1,9 +1,9 @@
 {
   "provider": "tcloud",
-  "fetched_at": "2026-11-01T00:00:00.000Z",
+  "fetched_at": "2026-12-02T10:29:11Z",
   "source": "calculator.otc-service.com/en/open-telekom-price-api (official T Cloud Public price API)",
   "source_url": "https://calculator.otc-service.com/en/open-telekom-price-api/?serviceName=ecs&region=eu-de",
-  "manual": true,
+  "manual": false,
   "control_plane_cost": 0,
   "instances": [
     {
@@ -1243,14 +1243,29 @@
       "product_id": "OTC_P5S10XL12_LI"
     },
     {
+      "id": "p5s.20xlarge.12",
+      "name": "p5s.20xlarge.12",
+      "vcpu": 80,
+      "ram_gb": 960,
+      "gpu": "NVIDIA H100",
+      "gpu_count": 4,
+      "price_hourly": 20.89,
+      "price_monthly": 15249.7,
+      "currency": "EUR",
+      "architecture": "x86",
+      "location": "eu-de",
+      "category": "gpu",
+      "product_id": "OTC_P5S20XL12_LI"
+    },
+    {
       "id": "p5s.40xlarge.12",
       "name": "p5s.40xlarge.12",
       "vcpu": 160,
       "ram_gb": 1920,
       "gpu": "NVIDIA H100",
       "gpu_count": 8,
-      "price_hourly": 27.28,
-      "price_monthly": 19914.4,
+      "price_hourly": 41.79,
+      "price_monthly": 30506.7,
       "currency": "EUR",
       "architecture": "x86",
       "location": "eu-de",
@@ -1336,5 +1351,6 @@
     "ipv4_monthly": 3.21,
     "currency": "EUR"
   },
-  "notes": "T Cloud Public (formerly Open Telekom Cloud), operated by T-Systems International GmbH. All prices from the official T Cloud Public price API (calculator.otc-service.com, the backend of the price calculator), region eu-de (Biere/Magdeburg, DE), pay-per-use list prices for 'Open Linux' images, retrieved 2026-11-01. Region eu-nl (Amsterdam) has the same s9 prices but different prices for older families. Neither the API nor the pricing pages state VAT; the offer targets business customers and the values are treated as net list prices. ECS usage is metered per second and invoiced in hours per calendar month; price_monthly = hourly x 730. The API rounds hourly prices of 1 EUR and above to two decimals. Included: current 9th ECS generation (6th Gen Intel Xeon Scalable, DDR5): s9 General Purpose (1:1/1:2/1:4, 1-64 vCPU), c9 Dedicated General Purpose (1:2/1:4, 2-192 vCPU, listed by T Cloud under 'compute optimized'), m9 Memory-optimized (1:8, 1-384 vCPU). Not included: older generations still sold (s2, s3, s7n, c4, c4ne, c7n, m4, m7n), bare-metal c7t, Dedicated Host, ultra-high-I/O, disk-intensive, large-memory and high-performance flavors, fractional vGPU flavors g7v (1/6, 1/3, 1/2 A40), Windows/RHEL/SUSE/Oracle Linux surcharges, reserved (12/24/36 month) prices. Flavors have no local disk; the system disk is an EVS volume billed separately. GPU flavors are billed while stopped. CCE (Cloud Container Engine, managed Kubernetes): cluster fee by cluster size; cce.s1.small (non-HA, up to 50 nodes) is free, cce.s1.medium (non-HA, up to 200 nodes) 0.133395 EUR/h = 97.38 EUR/month. HA clusters (3 masters): cce.s2.small (50 nodes) 0.380181 EUR/h = 277.53 EUR/month, cce.s2.medium (200) 0.400185 EUR/h, cce.s2.large (1000) 0.460255 EUR/h, cce.s2.xlarge (2000) 0.92051 EUR/h. Worker nodes billed as ECS. Elastic IP 0.0044 EUR/h. New customers: 250 EUR starting credit (redeemable until 2026-12-31, expires two months after contract conclusion). p5s.20xlarge.12 (4x H100) omitted: the Price API returns EUR 13.64/h for 4 GPUs vs EUR 10.45/h for the 2-GPU flavor, i.e. ~35% less per GPU, which looks like an API error; re-check before adding."
+  "notes": "T Cloud Public (formerly Open Telekom Cloud), operated by T-Systems International GmbH. All prices from the official T Cloud Public price API (calculator.otc-service.com, the backend of the price calculator), region eu-de (Biere/Magdeburg, DE), pay-per-use list prices for 'Open Linux' images, retrieved 2026-11-01. Region eu-nl (Amsterdam) has the same s9 prices but different prices for older families. Neither the API nor the pricing pages state VAT; the offer targets business customers and the values are treated as net list prices. ECS usage is metered per second and invoiced in hours per calendar month; price_monthly = hourly x 730. The API rounds hourly prices of 1 EUR and above to two decimals. Included: current 9th ECS generation (6th Gen Intel Xeon Scalable, DDR5): s9 General Purpose (1:1/1:2/1:4, 1-64 vCPU), c9 Dedicated General Purpose (1:2/1:4, 2-192 vCPU, listed by T Cloud under 'compute optimized'), m9 Memory-optimized (1:8, 1-384 vCPU). Not included: older generations still sold (s2, s3, s7n, c4, c4ne, c7n, m4, m7n), bare-metal c7t, Dedicated Host, ultra-high-I/O, disk-intensive, large-memory and high-performance flavors, fractional vGPU flavors g7v (1/6, 1/3, 1/2 A40), Windows/RHEL/SUSE/Oracle Linux surcharges, reserved (12/24/36 month) prices. Flavors have no local disk; the system disk is an EVS volume billed separately. GPU flavors are billed while stopped. CCE (Cloud Container Engine, managed Kubernetes): cluster fee by cluster size; cce.s1.small (non-HA, up to 50 nodes) is free, cce.s1.medium (non-HA, up to 200 nodes) 0.133395 EUR/h = 97.38 EUR/month. HA clusters (3 masters): cce.s2.small (50 nodes) 0.380181 EUR/h = 277.53 EUR/month, cce.s2.medium (200) 0.400185 EUR/h, cce.s2.large (1000) 0.460255 EUR/h, cce.s2.xlarge (2000) 0.92051 EUR/h. Worker nodes billed as ECS. Elastic IP 0.0044 EUR/h. New customers: 250 EUR starting credit (redeemable until 2026-12-31, expires two months after contract conclusion). p5s.20xlarge.12 (4x H100) omitted: the Price API returns EUR 13.64/h for 4 GPUs vs EUR 10.45/h for the 2-GPU flavor, i.e. ~35% less per GPU, which looks like an API error; re-check before adding.",
+  "unknown_plan_codes": []
 }
