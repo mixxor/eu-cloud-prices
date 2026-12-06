@@ -31,7 +31,7 @@ PRODUCT_URL = "https://contabo.com/en/catalog/product?preview=false&productId={p
 SOURCE = (
     "contabo.com/en/vps + /en/vps-performance, read from the catalog endpoint the pages call "
     "(1-month term, excl. VAT, without the one-off setup fee; the large card price is the "
-    "24-month rate, 20% lower)"
+    "24-month rate, 10-25% lower depending on the plan)"
 )
 
 #: Tracked product lines by slug prefix, and the disk option the dataset
