@@ -1,9 +1,9 @@
 {
   "provider": "contabo",
-  "fetched_at": "2026-10-12T00:00:00.000Z",
+  "fetched_at": "2026-12-04T21:24:01Z",
   "vat_included": false,
-  "source": "contabo.com/en/vps + /en/vps-performance (1-month term, excl. VAT; the large card price is the 24-month rate, 20% lower)",
-  "manual": true,
+  "source": "contabo.com/en/vps + /en/vps-performance, read from the catalog endpoint the pages call (1-month term, excl. VAT, without the one-off setup fee; the large card price is the 24-month rate, 20% lower)",
+  "manual": false,
   "instances": [
     {
       "id": "cloud-vps-core-4",
@@ -179,5 +179,6 @@
     "type": "S3-compatible",
     "notes": "€2.49/month per 250GB block (~€0.01/GB). Unlimited traffic included."
   },
-  "source_url": "https://contabo.com/en/vps/"
+  "source_url": "https://contabo.com/en/vps/",
+  "unknown_plan_codes": []
 }
