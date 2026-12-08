@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-04T21:25:02Z",
-  "build_timestamp": "2026-12-07T07:01:49.609Z",
+  "build_timestamp": "2026-12-08T18:43:41.017Z",
   "providers": {
     "arubacloud": {
       "provider": "arubacloud",
@@ -21185,7 +21185,7 @@
       "provider": "contabo",
       "fetched_at": "2026-12-04T21:24:01Z",
       "vat_included": false,
-      "source": "contabo.com/en/vps + /en/vps-performance, read from the catalog endpoint the pages call (1-month term, excl. VAT, without the one-off setup fee; the large card price is the 24-month rate, 20% lower)",
+      "source": "contabo.com/en/vps + /en/vps-performance, read from the catalog endpoint the pages call (1-month term, excl. VAT, without the one-off setup fee; the large card price is the 24-month rate, 10-25% lower depending on the plan)",
       "manual": false,
       "instances": [
         {
@@ -21194,9 +21194,9 @@
           "vcpu": 4,
           "ram_gb": 8,
           "disk_gb": 100,
-          "price_monthly": 5.5,
+          "price_monthly": 6.4,
           "disk_type": "ssd",
-          "price_hourly": 0.0075,
+          "price_hourly": 0.0088,
           "currency": "EUR",
           "architecture": "x86",
           "location": "eu"
@@ -21207,9 +21207,9 @@
           "vcpu": 6,
           "ram_gb": 12,
           "disk_gb": 200,
-          "price_monthly": 7.5,
+          "price_monthly": 8.3,
           "disk_type": "ssd",
-          "price_hourly": 0.0103,
+          "price_hourly": 0.0114,
           "currency": "EUR",
           "architecture": "x86",
           "location": "eu"
@@ -21220,9 +21220,9 @@
           "vcpu": 8,
           "ram_gb": 24,
           "disk_gb": 300,
-          "price_monthly": 14,
+          "price_monthly": 15.5,
           "disk_type": "ssd",
-          "price_hourly": 0.0192,
+          "price_hourly": 0.0212,
           "currency": "EUR",
           "architecture": "x86",
           "location": "eu"
@@ -21233,9 +21233,9 @@
           "vcpu": 12,
           "ram_gb": 48,
           "disk_gb": 400,
-          "price_monthly": 25,
+          "price_monthly": 27,
           "disk_type": "ssd",
-          "price_hourly": 0.0342,
+          "price_hourly": 0.037,
           "currency": "EUR",
           "architecture": "x86",
           "location": "eu"
@@ -21246,9 +21246,9 @@
           "vcpu": 16,
           "ram_gb": 64,
           "disk_gb": 500,
-          "price_monthly": 37,
+          "price_monthly": 40,
           "disk_type": "ssd",
-          "price_hourly": 0.0507,
+          "price_hourly": 0.0548,
           "currency": "EUR",
           "architecture": "x86",
           "location": "eu"
@@ -21259,9 +21259,9 @@
           "vcpu": 18,
           "ram_gb": 96,
           "disk_gb": 600,
-          "price_monthly": 49,
+          "price_monthly": 52,
           "disk_type": "ssd",
-          "price_hourly": 0.0671,
+          "price_hourly": 0.0712,
           "currency": "EUR",
           "architecture": "x86",
           "location": "eu"
