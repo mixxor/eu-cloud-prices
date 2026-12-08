@@ -70,10 +70,53 @@ variant with the commitment explained on the provider — not as `azure-reservat
 pseudo-providers, which would put junk rows in every table and every compare page.
 That needs frontend work first. Open an issue; don't model around it.
 
-## Adding a new provider
+## Which providers are listed
 
 Scope: European cloud providers, primarily VPS/VM and managed Kubernetes. AWS, Azure
 and GCP are carried as reference points, not as an invitation to add more hyperscalers.
+
+Within that scope a provider is listed when all four points below hold. Check them
+before you build a price file. If you are unsure, open an issue first; it costs you
+five minutes instead of an afternoon.
+
+**1. It runs its own compute.**
+The provider owns or leases the hardware and operates it, in its own data centre or in
+colocation. Capacity rented from another provider is not listed a second time: no VMs
+on rented dedicated servers, no resold cloud instances, no managed Kubernetes on top of
+someone else's cloud. The upstream is what gets compared, and it is usually already
+here. #105 was declined for this (VMs on servers rented from two listed providers).
+
+**2. It sells general-purpose servers.**
+Root access to a VM or bare-metal machine with a public IPv4 address of its own,
+included or orderable at a published price. If the address costs extra, record the fee
+in `primary_ip`. A port range on a shared address, container-only plans and
+application hosting (game panels, managed WordPress) cannot be compared with the rows
+around them and are out of scope.
+
+**3. Prices and traffic terms are public, and ordering is self-service.**
+Ground rule 1 covers prices. Traffic is held to the same standard: the included volume
+and the overage price, or an explicit unlimited or fair-use statement, must be
+published, because every ranking on the site shows it. Ground rule 2 still applies to
+everything else (IOPS, load balancer, block storage): leave out what is not published.
+Offers that need a sales call or a quote do not belong here.
+
+**4. An incorporated company stands behind it.**
+A legal entity separate from its owner (GmbH, UG, B.V., S.r.l., Ltd. and the like) with
+a public legal notice and a company registration number. Sole proprietorships are not
+listed. The site sends people there to run production workloads and spend money.
+
+Listing your own company is welcome and has happened before (#25). Say so in the PR
+body. It changes nothing about the criteria or the review.
+
+Meeting all four is necessary, not a guarantee. A provider whose figures cannot be
+re-derived from its own public pages is held until they can.
+
+The same four points apply after listing. A provider that stops meeting them, takes
+its prices offline or can no longer be ordered is removed, with the reason in the PR.
+
+## Adding a new provider
+
+First check [Which providers are listed](#which-providers-are-listed).
 
 1. `prices/<slug>.json` — slug is lowercase, no spaces, and **must equal the
    `provider` field inside the file** (the validator enforces this).
@@ -239,7 +282,8 @@ land are announced back on the PR once they are live on the site.
 ## Reporting instead of fixing
 
 Open an issue when: pricing has moved but you cannot verify every tier; a provider
-should be added but you have no time to build the file; the data model needs a new
+should be added but you have no time to build the file; you are not sure a provider
+meets the listing criteria; the data model needs a new
 field (billing-term variants, Kubernetes conformance, a new enum value). Model changes
 get designed before they get merged.
 
