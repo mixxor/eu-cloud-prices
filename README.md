@@ -35,6 +35,7 @@ Data source for [eucloudcost.com](https://www.eucloudcost.com)
 | enum | Managed K8s | DE |
 | Elastx | VM + Managed K8s + GPU | SE |
 | Verda | VM + GPU | FI |
+| game-serverhosting.com | VM | DE |
 | AWS | VM + Managed K8s | US |
 | Azure | VM + Managed K8s | US |
 | GCP | VM + Managed K8s | US |

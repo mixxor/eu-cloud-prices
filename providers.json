@@ -906,5 +906,19 @@
       "source_url": "https://verda.com/pricing"
     },
     "gpu_available": true
+  },
+  "gameserverhosting": {
+    "name": "game-serverhosting.com",
+    "country": "DE",
+    "flag": "/flags/de.svg",
+    "type": "vm-only",
+    "managed_k8s": false,
+    "control_plane_cost": null,
+    "locations": [
+      "Limburg"
+    ],
+    "certifications": [],
+    "website": "https://game-serverhosting.com/de/vserver",
+    "gpu_available": false
   }
 }
