@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-10T17:00:00Z",
-  "build_timestamp": "2026-12-11T20:16:54.754Z",
+  "build_timestamp": "2026-12-11T21:02:22.445Z",
   "providers": {
     "arubacloud": {
       "provider": "arubacloud",
@@ -21346,7 +21346,9 @@
         }
       ],
       "load_balancer": {
-        "price_monthly": 0
+        "price_monthly": 0,
+        "available": false,
+        "notes": "No load balancer product. Not listed on contabo.com/en/vps/, /en/pricing/ or in the help center (checked 2026-12-11)."
       },
       "block_storage": {
         "price_per_gb_monthly": 0.01
@@ -34447,7 +34449,7 @@
       "load_balancer": {
         "price_monthly": null,
         "available": true,
-        "notes": "Network load balancer available. Networking is free."
+        "notes": "Network load balancer available; price not published. nebius.com/prices lists public IP addresses and traffic as free, but no load balancer line (checked 2026-12-11)."
       },
       "block_storage": {
         "price_per_gb_monthly": 0.0488,
@@ -34858,7 +34860,9 @@
         }
       ],
       "load_balancer": {
-        "price_monthly": 0
+        "price_monthly": 0,
+        "available": false,
+        "notes": "No load balancer product. Server add-ons are block storage, IP addresses and Cloud VLAN only (netcup.com/en/server, help center; checked 2026-12-11)."
       },
       "block_storage": {
         "price_per_gb_monthly": 0.012,

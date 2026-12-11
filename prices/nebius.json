@@ -287,7 +287,7 @@
   "load_balancer": {
     "price_monthly": null,
     "available": true,
-    "notes": "Network load balancer available. Networking is free."
+    "notes": "Network load balancer available; price not published. nebius.com/prices lists public IP addresses and traffic as free, but no load balancer line (checked 2026-12-11)."
   },
   "block_storage": {
     "price_per_gb_monthly": 0.0488,
