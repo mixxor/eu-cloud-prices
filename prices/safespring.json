@@ -4,6 +4,12 @@
   "source": "safespring.com/en/price",
   "manual": true,
   "control_plane_cost": 436.1,
+  "control_plane_nodes": {
+    "count": 3,
+    "flavor": "b2.c2r4",
+    "flavor_published": false,
+    "notes": "Control-plane nodes are billed as normal instances on top of the EUR 436.10 management fee (safespring.com/en/price). 3 or 5 nodes (docs.safespring.com/kubernetes/getting-started); flavor not published, priced at the smallest (b2.c2r4) as a lower bound. Checked 2026-12-11."
+  },
   "instances": [
     {
       "id": "b2-c1r2",
