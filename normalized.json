@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-10T17:00:00Z",
-  "build_timestamp": "2026-12-11T21:27:08.437Z",
+  "build_timestamp": "2026-12-11T21:28:03.532Z",
   "providers": {
     "arubacloud": {
       "provider": "arubacloud",
@@ -23289,6 +23289,11 @@
           "range": "Managed Kubernetes Dedicated, pay-per-resource worker"
         }
       ],
+      "load_balancer": {
+        "price_monthly": 0,
+        "included": true,
+        "notes": "Included in Managed Kubernetes Dedicated: each cluster gets its own public IP, used for Gateway API (Cilium) and Kubernetes Services of type LoadBalancer; no separate load balancer charge."
+      },
       "block_storage": {
         "price_per_gb_monthly": 0.15,
         "type": "NVMe/SSD",
