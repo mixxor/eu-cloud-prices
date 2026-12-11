@@ -104,6 +104,86 @@
       "range": "Virtual Datacenter (IaaS), preset"
     },
     {
+      "id": "vcd-custom-2-4",
+      "name": "VCD custom 2 vCPU / 4 GB",
+      "vcpu": 2,
+      "ram_gb": 4,
+      "disk_gb": 0,
+      "disk_type": "block-storage-required",
+      "price_hourly": 0.0584,
+      "price_monthly": 42.6,
+      "currency": "EUR",
+      "architecture": "x86",
+      "location": "de",
+      "category": "general",
+      "offer": "vm",
+      "range": "Virtual Datacenter (IaaS), pay-per-resource"
+    },
+    {
+      "id": "vcd-custom-2-8",
+      "name": "VCD custom 2 vCPU / 8 GB",
+      "vcpu": 2,
+      "ram_gb": 8,
+      "disk_gb": 0,
+      "disk_type": "block-storage-required",
+      "price_hourly": 0.0759,
+      "price_monthly": 55.4,
+      "currency": "EUR",
+      "architecture": "x86",
+      "location": "de",
+      "category": "general",
+      "offer": "vm",
+      "range": "Virtual Datacenter (IaaS), pay-per-resource"
+    },
+    {
+      "id": "vcd-custom-4-8",
+      "name": "VCD custom 4 vCPU / 8 GB",
+      "vcpu": 4,
+      "ram_gb": 8,
+      "disk_gb": 0,
+      "disk_type": "block-storage-required",
+      "price_hourly": 0.1167,
+      "price_monthly": 85.2,
+      "currency": "EUR",
+      "architecture": "x86",
+      "location": "de",
+      "category": "general",
+      "offer": "vm",
+      "range": "Virtual Datacenter (IaaS), pay-per-resource"
+    },
+    {
+      "id": "vcd-custom-8-16",
+      "name": "VCD custom 8 vCPU / 16 GB",
+      "vcpu": 8,
+      "ram_gb": 16,
+      "disk_gb": 0,
+      "disk_type": "block-storage-required",
+      "price_hourly": 0.2334,
+      "price_monthly": 170.4,
+      "currency": "EUR",
+      "architecture": "x86",
+      "location": "de",
+      "category": "general",
+      "offer": "vm",
+      "range": "Virtual Datacenter (IaaS), pay-per-resource"
+    },
+    {
+      "id": "vcd-custom-16-32",
+      "name": "VCD custom 16 vCPU / 32 GB",
+      "vcpu": 16,
+      "ram_gb": 32,
+      "disk_gb": 0,
+      "disk_type": "block-storage-required",
+      "price_hourly": 0.4668,
+      "price_monthly": 340.8,
+      "currency": "EUR",
+      "architecture": "x86",
+      "location": "de",
+      "category": "general",
+      "offer": "vm",
+      "range": "Virtual Datacenter (IaaS), pay-per-resource"
+    },
+    {
       "id": "vcd-custom-4-16",
       "name": "VCD custom 4 vCPU / 16 GB",
       "vcpu": 4,
@@ -187,5 +267,5 @@
     "free_tb": "unlimited",
     "notes": "Fair use: 500 GB per vCPU per month for Managed Kubernetes Dedicated (worker vCPU) and Virtual Datacenter, no hard limit and no published per-GB overage price (above fair use: consultation, no automatic throttling). Internal traffic free."
   },
-  "notes": "Managed Kubernetes Dedicated priced per resource: worker vCPU 18.25 EUR/month, worker RAM 4.20 EUR/GB/month, storage 0.15 EUR/GB/month, plus a 59 EUR/month cluster fee that covers the hosted HA control plane in every size (control_plane_cost). Worker instance prices are computed from these published unit prices for the two node shapes focusnet publishes in its presets (4 vCPU/16 GB, 6 vCPU/26 GB); custom configurations start at the size of preset S (2 workers with 4 vCPU/16 GB). Fixed presets bundle control plane, workers, PV storage and egress below the per-resource sum, e.g. Dedicated M (3 x 4 vCPU/16 GB, 500 GB PV) 449 EUR/month; these and the Flex (shared vCluster) tiers are not modeled. Commitment discounts 10/20/30 % for 12/24/36 months are not modeled. GPU add-ons (T4, L4, L40, A100 80 GB) available for Dedicated, minimum term 3 months, not modeled. Virtual Datacenter (IaaS with VCD API, offer vm): presets VCD S/M/L/XL are resource pools with the stated vCPU, RAM, storage and public IPs at the published prices; pay-per-resource vCPU 14.90 EUR/month, RAM 3.20 EUR/GB/month, storage 0.15 EUR/GB/month (block_storage), additional public IP 7.72 EUR/month, Windows surcharge 7.56 EUR/vCPU/month (not modeled). Custom instances are computed from these unit prices for the preset shapes. Data centers: Berlin 01, Berlin 02, Hannover 01 (Germany)."
+  "notes": "Managed Kubernetes Dedicated priced per resource: worker vCPU 18.25 EUR/month, worker RAM 4.20 EUR/GB/month, storage 0.15 EUR/GB/month, plus a 59 EUR/month cluster fee that covers the hosted HA control plane in every size (control_plane_cost). Worker instance prices are computed from these published unit prices for the two node shapes focusnet publishes in its presets (4 vCPU/16 GB, 6 vCPU/26 GB); custom configurations start at the size of preset S (2 workers with 4 vCPU/16 GB). Fixed presets bundle control plane, workers, PV storage and egress below the per-resource sum, e.g. Dedicated M (3 x 4 vCPU/16 GB, 500 GB PV) 449 EUR/month; these and the Flex (shared vCluster) tiers are not modeled. Commitment discounts 10/20/30 % for 12/24/36 months are not modeled. GPU add-ons (T4, L4, L40, A100 80 GB) available for Dedicated, minimum term 3 months, not modeled. Virtual Datacenter (IaaS with VCD API, offer vm): presets VCD S/M/L/XL are resource pools with the stated vCPU, RAM, storage and public IPs at the published prices; pay-per-resource vCPU 14.90 EUR/month, RAM 3.20 EUR/GB/month, storage 0.15 EUR/GB/month (block_storage), additional public IP 7.72 EUR/month, Windows surcharge 7.56 EUR/vCPU/month (not modeled). Custom instances are computed from these unit prices for common shapes from 2 vCPU / 4 GB to 32 vCPU / 128 GB. Data centers: Berlin 01, Berlin 02, Hannover 01 (Germany)."
 }
