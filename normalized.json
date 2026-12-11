@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-04T21:25:02Z",
-  "build_timestamp": "2026-12-08T18:43:41.017Z",
+  "last_updated": "2026-12-10T17:00:00Z",
+  "build_timestamp": "2026-12-11T11:36:51.957Z",
   "providers": {
     "arubacloud": {
       "provider": "arubacloud",
@@ -23241,6 +23241,62 @@
         "running_gpurtx6000pro_medium",
         "running_gpurtx6000pro_small"
       ]
+    },
+    "focusnet": {
+      "provider": "focusnet",
+      "fetched_at": "2026-12-10T17:00:00Z",
+      "vat_included": false,
+      "source": "focusnet public price list (Preise), Stand 05.12.2026; prices net, page FAQ: 'Alle Preise netto zzgl. der gesetzlichen Mehrwertsteuer'",
+      "source_url": "https://www.focusnet.de/lp/preise",
+      "manual": true,
+      "control_plane_cost": 59,
+      "instances": [
+        {
+          "id": "dedicated-worker-4-16",
+          "name": "Dedicated worker 4 vCPU / 16 GB",
+          "vcpu": 4,
+          "ram_gb": 16,
+          "disk_gb": 0,
+          "disk_type": "block-storage-required",
+          "price_hourly": 0.1921,
+          "price_monthly": 140.2,
+          "currency": "EUR",
+          "architecture": "x86",
+          "location": "de",
+          "category": "dedicated",
+          "range": "Managed Kubernetes Dedicated, pay-per-resource worker"
+        },
+        {
+          "id": "dedicated-worker-6-26",
+          "name": "Dedicated worker 6 vCPU / 26 GB",
+          "vcpu": 6,
+          "ram_gb": 26,
+          "disk_gb": 0,
+          "disk_type": "block-storage-required",
+          "price_hourly": 0.2996,
+          "price_monthly": 218.7,
+          "currency": "EUR",
+          "architecture": "x86",
+          "location": "de",
+          "category": "dedicated",
+          "range": "Managed Kubernetes Dedicated, pay-per-resource worker"
+        }
+      ],
+      "block_storage": {
+        "price_per_gb_monthly": 0.15,
+        "type": "NVMe/SSD",
+        "notes": "Persistent volume storage for Managed Kubernetes Dedicated, pay-per-resource."
+      },
+      "object_storage": {
+        "price_per_gb_monthly": 0.015,
+        "type": "S3-compatible",
+        "notes": "15 EUR per TB and month for 1 to 50 TB total volume (flat-rate tier, 1 TB = 1,000 GB assumed); 12 EUR/TB for 51 to 500 TB, 7 EUR/TB for 501 to 750 TB. Egress equals booked volume as fair use."
+      },
+      "egress": {
+        "free_tb": "unlimited",
+        "notes": "Fair use: 500 GB per worker vCPU per month for Managed Kubernetes Dedicated, no hard limit and no published per-GB overage price (above fair use: consultation, no automatic throttling). Internal traffic free."
+      },
+      "notes": "Managed Kubernetes Dedicated priced per resource: worker vCPU 18.25 EUR/month, worker RAM 4.20 EUR/GB/month, storage 0.15 EUR/GB/month, plus a 59 EUR/month cluster fee that covers the hosted HA control plane in every size (control_plane_cost). Instance prices are computed from these published unit prices for the two node shapes focusnet publishes in its presets (4 vCPU/16 GB, 6 vCPU/26 GB); custom configurations start at the size of preset S (2 workers with 4 vCPU/16 GB). Fixed presets bundle control plane, workers, PV storage and egress below the per-resource sum, e.g. Dedicated M (3 x 4 vCPU/16 GB, 500 GB PV) 449 EUR/month; these and the Flex (shared vCluster) tiers are not modeled. Commitment discounts 10/20/30 % for 12/24/36 months are not modeled. GPU add-ons (T4, L4, L40, A100 80 GB) available for Dedicated, minimum term 3 months, not modeled. Data centers: Berlin 01, Berlin 02, Hannover 01 (Germany)."
     },
     "gcore": {
       "provider": "gcore",
