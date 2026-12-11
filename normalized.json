@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-10T17:00:00Z",
-  "build_timestamp": "2026-12-11T11:36:51.957Z",
+  "build_timestamp": "2026-12-11T20:16:54.754Z",
   "providers": {
     "arubacloud": {
       "provider": "arubacloud",
@@ -23263,7 +23263,7 @@
           "currency": "EUR",
           "architecture": "x86",
           "location": "de",
-          "category": "dedicated",
+          "category": "general",
           "range": "Managed Kubernetes Dedicated, pay-per-resource worker"
         },
         {
@@ -23278,7 +23278,7 @@
           "currency": "EUR",
           "architecture": "x86",
           "location": "de",
-          "category": "dedicated",
+          "category": "general",
           "range": "Managed Kubernetes Dedicated, pay-per-resource worker"
         }
       ],
