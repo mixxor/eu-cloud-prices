@@ -33,6 +33,7 @@ Data source for [eucloudcost.com](https://www.eucloudcost.com)
 | T Cloud Public | VM + Managed K8s + GPU | DE |
 | SysEleven | VM + Managed K8s + GPU | DE |
 | enum | Managed K8s | DE |
+| focusnet | Managed K8s | DE |
 | Elastx | VM + Managed K8s + GPU | SE |
 | Verda | VM + GPU | FI |
 | AWS | VM + Managed K8s | US |

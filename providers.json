@@ -906,5 +906,25 @@
       "source_url": "https://verda.com/pricing"
     },
     "gpu_available": true
+  },
+  "focusnet": {
+    "name": "focusnet",
+    "country": "DE",
+    "flag": "/flags/de.svg",
+    "type": "managed",
+    "managed_k8s": true,
+    "control_plane_cost": 59,
+    "locations": [
+      "Berlin",
+      "Hannover"
+    ],
+    "certifications": [
+      "ISO27001",
+      "PCI-DSS"
+    ],
+    "egress_free_tb": "unlimited",
+    "website": "https://www.focusnet.de/en/managed-kubernetes",
+    "api_pricing_url": "https://www.focusnet.de/lp/preise",
+    "gpu_available": true
   }
 }
