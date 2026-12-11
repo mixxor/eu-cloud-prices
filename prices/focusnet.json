@@ -19,7 +19,7 @@
       "currency": "EUR",
       "architecture": "x86",
       "location": "de",
-      "category": "dedicated",
+      "category": "general",
       "range": "Managed Kubernetes Dedicated, pay-per-resource worker"
     },
     {
@@ -34,7 +34,7 @@
       "currency": "EUR",
       "architecture": "x86",
       "location": "de",
-      "category": "dedicated",
+      "category": "general",
       "range": "Managed Kubernetes Dedicated, pay-per-resource worker"
     }
   ],
