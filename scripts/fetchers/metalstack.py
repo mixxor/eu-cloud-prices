@@ -127,6 +127,8 @@ def parse_prices(prices: list, specs: dict) -> tuple[list[dict[str, Any]], list[
             "architecture": spec["architecture"],
             "location": spec["location"],
             "category": spec["category"],
+            # metalstack.cloud sells these machines only as Kubernetes worker nodes
+            "offer": "k8s-node",
             "type": spec["type"],
             "notes": spec["notes"],
         })

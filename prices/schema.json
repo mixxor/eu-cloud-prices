@@ -176,6 +176,11 @@
           "enum": ["standard", "shared", "dedicated", "compute", "memory", "storage", "general", "development", "production", "burstable", "local-storage", "gpu", "metal", "vps"],
           "description": "Instance category/type"
         },
+        "offer": {
+          "type": "string",
+          "enum": ["vm", "k8s-node"],
+          "description": "How the plan is sold. vm = only as a standalone server, never as a managed Kubernetes node; k8s-node = only as a worker node inside the provider's managed Kubernetes, never as a standalone server. Omit when the plan is sold both ways"
+        },
         "range": {
           "type": "string",
           "description": "Product range/tier (e.g., 'General Purpose', 'Specialized')"

@@ -165,6 +165,21 @@ Minimum viable price file:
   [`prices/schema.json`](prices/schema.json). Need a value that isn't there? Say so in
   the PR; widening an enum is a deliberate decision, not a drive-by edit.
 - `control_plane_cost`: `0` = free managed K8s, a number = monthly cost, `null` = no managed K8s.
+- `control_plane_nodes` (optional): for managed K8s that bills the control-plane nodes as
+  normal instances on top of `control_plane_cost`. `count` = nodes per cluster, `flavor` =
+  the `name` of the instance they run on. If the provider does not publish the flavor, use
+  the smallest one and set `"flavor_published": false`; the site then shows the cluster
+  price as a lower bound.
+- `offer` (optional, per instance): how the plan is sold. Leave it out when the plan can be
+  bought both as a standalone server and as a managed-K8s worker node, which is the case
+  for most providers.
+  - `"k8s-node"`: only sold as a worker node inside the provider's managed Kubernetes.
+    The server comparison (`/cloud-costs/`) skips it; the K8s calculator uses it.
+  - `"vm"`: only sold as a standalone server, never as a managed-K8s node (a separate VPS
+    or IaaS line next to the K8s offer). The managed-K8s calculator skips it; the server
+    comparison and self-managed clusters use it.
+
+  A provider whose node and server prices differ lists both, each with its `offer`.
 - `id` should be the provider's own SKU identifier where one exists, so a price can be
   traced back to the source line item.
 - 2-space indent, one blank-line-free trailing newline, keys in the order above.

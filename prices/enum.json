@@ -20,6 +20,7 @@
       "architecture": "x86",
       "location": "de-fra",
       "category": "general",
+      "offer": "k8s-node",
       "range": "General Purpose (Kubernetes worker node)",
       "cpu_type": "AMD EPYC (current generation, model not published)"
     },
@@ -36,6 +37,7 @@
       "architecture": "x86",
       "location": "de-fra",
       "category": "general",
+      "offer": "k8s-node",
       "range": "General Purpose (Kubernetes worker node)",
       "cpu_type": "AMD EPYC (current generation, model not published)"
     },
@@ -52,6 +54,7 @@
       "architecture": "x86",
       "location": "de-fra",
       "category": "general",
+      "offer": "k8s-node",
       "range": "General Purpose (Kubernetes worker node)",
       "cpu_type": "AMD EPYC (current generation, model not published)"
     },
@@ -68,6 +71,7 @@
       "architecture": "x86",
       "location": "de-fra",
       "category": "general",
+      "offer": "k8s-node",
       "range": "General Purpose (Kubernetes worker node)",
       "cpu_type": "AMD EPYC (current generation, model not published)"
     },
@@ -84,6 +88,7 @@
       "architecture": "x86",
       "location": "de-fra",
       "category": "general",
+      "offer": "k8s-node",
       "range": "General Purpose (Kubernetes worker node)",
       "cpu_type": "AMD EPYC (current generation, model not published)"
     },
@@ -100,6 +105,7 @@
       "architecture": "x86",
       "location": "de-fra",
       "category": "general",
+      "offer": "k8s-node",
       "range": "General Purpose (Kubernetes worker node)",
       "cpu_type": "AMD EPYC (current generation, model not published)"
     },
@@ -116,6 +122,7 @@
       "architecture": "x86",
       "location": "de-fra",
       "category": "general",
+      "offer": "k8s-node",
       "range": "General Purpose (Kubernetes worker node)",
       "cpu_type": "AMD EPYC (current generation, model not published)"
     }

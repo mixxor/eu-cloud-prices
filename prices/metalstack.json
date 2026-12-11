@@ -20,6 +20,7 @@
       "architecture": "x86",
       "location": "de-muc",
       "category": "metal",
+      "offer": "k8s-node",
       "type": "bare-metal",
       "notes": "Dedicated bare-metal server, not shared VM"
     },
@@ -36,6 +37,7 @@
       "architecture": "x86",
       "location": "de-muc",
       "category": "metal",
+      "offer": "k8s-node",
       "type": "bare-metal",
       "notes": "Dedicated bare-metal server, not shared VM"
     },
@@ -52,6 +54,7 @@
       "architecture": "x86",
       "location": "de-muc",
       "category": "metal",
+      "offer": "k8s-node",
       "type": "bare-metal",
       "notes": "Dedicated bare-metal server, not shared VM"
     }

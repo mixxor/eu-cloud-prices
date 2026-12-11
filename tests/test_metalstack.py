@@ -73,6 +73,7 @@ def test_fixture_yields_the_three_tracked_machine_types_with_exact_values():
         "architecture": "x86",
         "location": "de-muc",
         "category": "metal",
+        "offer": "k8s-node",
         "type": "bare-metal",
         "notes": "Dedicated bare-metal server, not shared VM",
     }
@@ -93,7 +94,7 @@ def test_instance_keys_keep_the_price_file_order():
     for inst in payload["instances"]:
         assert list(inst) == [
             "id", "name", "vcpu", "ram_gb", "disk_gb", "disk_type", "price_hourly",
-            "price_monthly", "currency", "architecture", "location", "category", "type", "notes",
+            "price_monthly", "currency", "architecture", "location", "category", "offer", "type", "notes",
         ]
 
 
@@ -132,6 +133,14 @@ def test_category_is_the_schema_enum_value_metal():
     for inst in fetch(FIXTURE)["instances"]:
         assert inst["category"] == "metal"
         assert inst["category"] in category_enum
+
+
+def test_machines_are_sold_only_as_kubernetes_worker_nodes():
+    offer_enum = SCHEMA["$defs"]["instance"]["properties"]["offer"]["enum"]
+
+    for inst in fetch(FIXTURE)["instances"]:
+        assert inst["offer"] == "k8s-node"
+        assert inst["offer"] in offer_enum
 
 
 def test_one_post_with_an_empty_body_to_an_allowed_host():
