@@ -38,6 +38,11 @@
       "range": "Managed Kubernetes Dedicated, pay-per-resource worker"
     }
   ],
+  "load_balancer": {
+    "price_monthly": 0,
+    "included": true,
+    "notes": "Included in Managed Kubernetes Dedicated: each cluster gets its own public IP, used for Gateway API (Cilium) and Kubernetes Services of type LoadBalancer; no separate load balancer charge."
+  },
   "block_storage": {
     "price_per_gb_monthly": 0.15,
     "type": "NVMe/SSD",
