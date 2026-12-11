@@ -1,6 +1,6 @@
 {
   "last_updated": "2026-12-10T17:00:00Z",
-  "build_timestamp": "2026-12-11T20:16:54.754Z",
+  "build_timestamp": "2026-12-11T21:21:47.254Z",
   "providers": {
     "arubacloud": {
       "provider": "arubacloud",
@@ -21346,7 +21346,9 @@
         }
       ],
       "load_balancer": {
-        "price_monthly": 0
+        "price_monthly": 0,
+        "available": false,
+        "notes": "No load balancer product. Not listed on contabo.com/en/vps/, /en/pricing/ or in the help center (checked 2026-12-11)."
       },
       "block_storage": {
         "price_per_gb_monthly": 0.01
@@ -21666,6 +21668,11 @@
         "source": "ECB euro foreign exchange reference rates (eurofxref-daily.xml)"
       },
       "control_plane_cost": 446.35,
+      "control_plane_nodes": {
+        "count": 3,
+        "flavor": "v2-c2-m8-d80",
+        "notes": "One control-plane node per AZ (sto1/sto2/sto3), billed as normal instances (3 x 834 SEK/month) on top of the 4,900 SEK management fee."
+      },
       "instances": [
         {
           "id": "v1-c1-m0.5-d20",
@@ -34447,7 +34454,7 @@
       "load_balancer": {
         "price_monthly": null,
         "available": true,
-        "notes": "Network load balancer available. Networking is free."
+        "notes": "Network load balancer available; price not published. nebius.com/prices lists public IP addresses and traffic as free, but no load balancer line (checked 2026-12-11)."
       },
       "block_storage": {
         "price_per_gb_monthly": 0.0488,
@@ -34858,7 +34865,9 @@
         }
       ],
       "load_balancer": {
-        "price_monthly": 0
+        "price_monthly": 0,
+        "available": false,
+        "notes": "No load balancer product. Server add-ons are block storage, IP addresses and Cloud VLAN only (netcup.com/en/server, help center; checked 2026-12-11)."
       },
       "block_storage": {
         "price_per_gb_monthly": 0.012,
@@ -36540,6 +36549,12 @@
       "source": "safespring.com/en/price",
       "manual": true,
       "control_plane_cost": 436.1,
+      "control_plane_nodes": {
+        "count": 3,
+        "flavor": "b2.c2r4",
+        "flavor_published": false,
+        "notes": "Control-plane nodes are billed as normal instances on top of the EUR 436.10 management fee (safespring.com/en/price). 3 or 5 nodes (docs.safespring.com/kubernetes/getting-started); flavor not published, priced at the smallest (b2.c2r4) as a lower bound. Checked 2026-12-11."
+      },
       "instances": [
         {
           "id": "b2-c1r2",

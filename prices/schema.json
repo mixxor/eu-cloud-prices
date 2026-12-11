@@ -66,6 +66,17 @@
       "minimum": 0,
       "description": "Monthly cost for Kubernetes control plane in EUR. 0 = free, null = no K8s support"
     },
+    "control_plane_nodes": {
+      "type": "object",
+      "description": "Managed Kubernetes whose control-plane nodes are billed as normal instances on top of control_plane_cost",
+      "required": ["count", "flavor"],
+      "properties": {
+        "count": {"type": "integer", "minimum": 1, "description": "Control-plane nodes per cluster"},
+        "flavor": {"type": "string", "description": "Instance name (instances[].name) the control-plane nodes run on"},
+        "flavor_published": {"type": "boolean", "description": "false = the provider does not publish the flavor; `flavor` is the smallest one, so the price is a lower bound"},
+        "notes": {"type": "string"}
+      }
+    },
     "instances": {
       "type": "array",
       "description": "List of VM/compute instance types",

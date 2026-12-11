@@ -386,7 +386,9 @@
     }
   ],
   "load_balancer": {
-    "price_monthly": 0
+    "price_monthly": 0,
+    "available": false,
+    "notes": "No load balancer product. Server add-ons are block storage, IP addresses and Cloud VLAN only (netcup.com/en/server, help center; checked 2026-12-11)."
   },
   "block_storage": {
     "price_per_gb_monthly": 0.012,
