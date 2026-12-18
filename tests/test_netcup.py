@@ -23,6 +23,8 @@ VPS_PRODUCT = BASE + "vps/vps-500-g12.5-iv-24m-eu"
 LITE_PRODUCT = BASE + "vps/vps-pico-g11.5s-iv-12m-nue"
 ARM_PRODUCT = BASE + "arm-server/vps-500-arm-g12.5-iv-24m-eu"
 ROOT_PRODUCT = BASE + "root-server/rs-500-g12.5-iv-24m-eu"
+VGPU_7_PRODUCT = BASE + "gpu/rs-2000-vgpu-7-iv"
+VGPU_14_PRODUCT = BASE + "gpu/rs-4000-vgpu-14-iv"
 
 #: id -> (vcpu, ram_gb, disk_gb, disk_type, net price on the card, IPv4 option, price_monthly)
 EXPECTED = {
@@ -357,7 +359,7 @@ def test_the_cheaper_networking_options_are_not_used():
     options = variant(decoded(VPS_PRODUCT), 8144)["networkingConfiguration"]
     assert {o["option"]: o["price"] for o in options} == {"ipv4_ipv6": 0.5, "ipv6_only": 0, "cloud_vlan_only": 0}
     assert netcup.parse_ipv4_surcharge(
-        decoded(VPS_PRODUCT), {"id": 8144, "name": "VPS 500 G12.5 iv 1M EU", "price": 7.48}, VPS_PRODUCT
+        decoded(VPS_PRODUCT), {"id": 8144, "name": "VPS 500 G12.5 iv 1M EU", "price": 7.48, "includedIpv4": 0}, VPS_PRODUCT
     ) == 0.5
 
 
@@ -386,12 +388,52 @@ def test_a_line_with_ipv4_included_requests_no_product_page():
     assert {i["id"]: i for i in payload["instances"]}["vps-500-arm-g12-5"]["price_monthly"] == 7.48
 
 
-@pytest.mark.parametrize("value", [2, None, True, "0"])
+@pytest.mark.parametrize("value", [2, True, "0"])
 def test_unexpected_included_ipv4_raises(value):
     def mutate(payload):
         product(payload, "VPS 500 G12.5", "VPS 500 G12.5 iv 1M EU")["includedIpv4"] = value
 
     fails_with(VPS, mutate, "includedIpv4")
+
+
+def unstate_ipv4(payload):
+    """What the vGPU page has served since 2026-12-12: null instead of 1."""
+    for c in cards_of(payload):
+        for row in c["productGroup"]["products"]:
+            row["includedIpv4"] = row["includedIpv6"] = None
+
+
+def test_unstated_ipv4_without_a_networking_option_adds_nothing(by_id):
+    payload, site = fetch_with(VGPU, unstate_ipv4)
+    got = {i["id"]: i for i in payload["instances"]}
+    for plan in ("rs-2000-vgpu-7", "rs-4000-vgpu-14"):
+        assert got[plan] == by_id[plan]
+    # unstated is a per-plan fact, so each plan's own page is asked
+    assert site.calls[-2:] == [VGPU_7_PRODUCT, VGPU_14_PRODUCT]
+
+
+def test_unstated_ipv4_uses_the_networking_option_when_the_page_sells_one(by_id):
+    def mutate(payload):
+        # the only plan of the page whose product page is recorded
+        del next(v for v in payload["data"].values() if isinstance(v, dict) and "content" in v)["content"][0]["cards"][1:]
+        product(payload, "VPS 500 G12.5", "VPS 500 G12.5 iv 1M EU")["includedIpv4"] = None
+
+    payload, _ = fetch_with(VPS, mutate)
+    assert {i["id"]: i for i in payload["instances"]}["vps-500-g12-5"] == by_id["vps-500-g12-5"]
+
+
+def test_a_missing_networking_configuration_raises_when_ipv4_is_stated_as_not_included():
+    def mutate(payload):
+        variant(payload, 8144)["networkingConfiguration"] = None
+
+    fails_with(VPS_PRODUCT, mutate, "has 0 'ipv4_ipv6' networking options")
+
+
+def test_a_product_without_the_included_ipv4_field_raises():
+    def mutate(payload):
+        del product(payload, "VPS 500 G12.5", "VPS 500 G12.5 iv 1M EU")["includedIpv4"]
+
+    fails_with(VPS, mutate, "has no includedIpv4")
 
 
 def test_product_page_without_a_product_block_raises():

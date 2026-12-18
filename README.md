@@ -92,7 +92,8 @@ branch:
   exactly what changed and decide whether to mark it ready.
 - A provider whose fetch itself failed (e.g. an upstream 404) never produces a
   diff, so it gets no PR; instead the workflow opens (or updates) one issue
-  per failed provider.
+  per failed provider. Timeouts, connection errors, 429 and 5xx responses are
+  retried up to three times first; a 403 or 404 is not.
 - A provider with no change at all gets nothing.
 
 Re-running the workflow updates each provider's existing PR in place (body,
@@ -274,6 +275,23 @@ Provider metadata:
   }
 }
 ```
+
+`certified_kubernetes` is set for managed Kubernetes offers with a submission in
+[cncf/k8s-conformance](https://github.com/cncf/k8s-conformance): the newest certified
+Kubernetes version, the date that submission was merged, and a link to it.
+
+```json
+"certified_kubernetes": {
+  "version": "1.37",
+  "certified_at": "2026-08-31",
+  "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/scaleway"
+}
+```
+
+A missing field means no submission was found under the provider's own name; the offer may
+still build on a certified distribution.
+[`update-k8s-conformance.yml`](.github/workflows/update-k8s-conformance.yml) checks for
+newer versions every Monday and opens a PR.
 
 ## Currency
 

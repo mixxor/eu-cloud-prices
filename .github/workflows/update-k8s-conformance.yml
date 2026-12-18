@@ -1,0 +1,70 @@
+name: Update Kubernetes Conformance
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'      # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-k8s-conformance
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0   # v7.1.0
+        with:
+          python-version: '3.11'
+
+      - name: Clone cncf/k8s-conformance
+        # Full history for the merge dates, no file contents.
+        run: git clone --quiet --filter=blob:none --no-checkout https://github.com/cncf/k8s-conformance.git "$RUNNER_TEMP/k8s-conformance"
+
+      - name: Update providers.json
+        run: |
+          python scripts/update_k8s_conformance.py --repo "$RUNNER_TEMP/k8s-conformance" > "$RUNNER_TEMP/changes.md"
+          cat "$RUNNER_TEMP/changes.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Test
+        # A PR opened with GITHUB_TOKEN does not trigger validate-prices.yml.
+        run: |
+          pip install -r requirements-dev.txt
+          python -m pytest tests/test_k8s_conformance.py -q
+
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- providers.json; then
+            echo "Nothing to update."
+            exit 0
+          fi
+          branch="bot/k8s-conformance"
+          title="chore: refresh certified Kubernetes versions"
+          body="$RUNNER_TEMP/body.md"
+          {
+            printf 'Newest certified versions in [cncf/k8s-conformance](https://github.com/cncf/k8s-conformance):\n\n'
+            cat "$RUNNER_TEMP/changes.md"
+          } > "$body"
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add providers.json
+          git commit -m "$title"
+          # The branch belongs to this workflow and is rebuilt from main each run.
+          git push --force origin "$branch"
+
+          existing=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh pr edit "$existing" --body-file "$body"
+          else
+            gh pr create --base main --head "$branch" --title "$title" --body-file "$body"
+          fi

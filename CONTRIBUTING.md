@@ -213,8 +213,12 @@ Field rules that have actually come up in review:
 - **`certifications`** — audited compliance attestations *about the organisation*
   only: `ISO27001`, `C5`, `PCI-DSS`, `FINMA`, `Swiss Hosting`, and similar. Not partner
   programmes (KCSP was rejected in #25), not CNCF Kubernetes conformance — conformance
-  is a property of the K8s offering and is version-specific, so it needs its own field.
+  is a property of the K8s offering and is version-specific, so it has its own field.
   Keeping this column comparable across 33 providers is the whole point.
+- **`certified_kubernetes`** — generated from `cncf/k8s-conformance`, never hand-edited.
+  To add a provider, map its slug to its submission folder in `SUBMISSIONS` in
+  `scripts/update_k8s_conformance.py` and run the script. The submission must be for the
+  provider's own offer, not for the distribution it is built on.
 - **`website`** — deeplink to the actual offer being priced (the managed-K8s or cloud
   product page), not the corporate root. #23 and #25 were both held for this.
 - **`locations`** — either the provider's region codes (`fsn1`, `fr-par-1`) or city
@@ -299,7 +303,7 @@ land are announced back on the PR once they are live on the site.
 Open an issue when: pricing has moved but you cannot verify every tier; a provider
 should be added but you have no time to build the file; you are not sure a provider
 meets the listing criteria; the data model needs a new
-field (billing-term variants, Kubernetes conformance, a new enum value). Model changes
+field (billing-term variants, a new enum value). Model changes
 get designed before they get merged.
 
 ## Data caveat

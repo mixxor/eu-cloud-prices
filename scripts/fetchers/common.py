@@ -3,7 +3,12 @@
 from __future__ import annotations
 
 import gzip
+import http.client
 import json
+import ssl
+import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
@@ -39,6 +44,19 @@ ALLOWED_HOSTS = frozenset({
     "contabo.com",
     "docs.ionos.com",
 })
+
+#: Seconds to wait before each further attempt at a request that failed
+#: transiently, unless the server names a wait itself.
+RETRY_WAITS = (5, 20, 60)
+
+#: A server asking for a longer wait than this is not asked again in this run.
+MAX_RETRY_WAIT = 120
+
+#: Everything else, 403 included, is an answer rather than a hiccup.
+RETRYABLE_STATUS = frozenset({408, 429, 500, 502, 503, 504})
+
+#: The Azure retail API states its wait only in the second header.
+RETRY_AFTER_HEADERS = ("Retry-After", "x-ms-ratelimit-retailprices-retry-after")
 
 #: Keys a fetcher is allowed to own. Everything else in an existing price file
 #: is hand-maintained and is preserved verbatim by ``merge_price_file``.
@@ -79,8 +97,33 @@ class _AllowlistEnforcingHTTPRedirectHandler(urllib.request.HTTPRedirectHandler)
         return super().redirect_request(req, fp, code, msg, hdrs, newurl)
 
 
+def _is_transient(exc: Exception) -> bool:
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code in RETRYABLE_STATUS
+    if isinstance(exc, ssl.SSLCertVerificationError) or isinstance(
+        getattr(exc, "reason", None), ssl.SSLCertVerificationError
+    ):
+        return False
+    # URLError and every timeout or connection error are OSErrors.
+    return isinstance(exc, (OSError, http.client.HTTPException))
+
+
+def _retry_wait(exc: Exception, default: int) -> int:
+    """Seconds to wait after ``exc``: what the server asks for, else ``default``."""
+    if isinstance(exc, urllib.error.HTTPError) and exc.headers is not None:
+        for header in RETRY_AFTER_HEADERS:
+            value = (exc.headers.get(header) or "").strip()
+            if value.isdecimal():
+                return int(value)
+    return default
+
+
 def _http_request(url: str, headers: dict | None, timeout: int, data: bytes | None = None) -> bytes:
-    """Fetch ``url`` and return the (gunzipped) body. ``data`` makes it a POST."""
+    """Fetch ``url`` and return the (gunzipped) body. ``data`` makes it a POST.
+
+    Transient failures are retried. That includes POSTs: the only ones made
+    here are read-only RPC calls.
+    """
     _validate_fetch_url(url)
 
     req = urllib.request.Request(url, data=data, headers={
@@ -92,16 +135,24 @@ def _http_request(url: str, headers: dict | None, timeout: int, data: bytes | No
     opener = urllib.request.build_opener(_AllowlistEnforcingHTTPRedirectHandler)
     verb = "GET" if data is None else "POST"
 
-    try:
-        with opener.open(req, timeout=timeout) as resp:
-            raw = resp.read()
-            if resp.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
-                raw = gzip.decompress(raw)
-            return raw
-    except FetchError:
-        raise
-    except Exception as exc:  # noqa: BLE001 - upstream failures are all equivalent here
-        raise FetchError(f"{verb} {url} failed: {exc}") from exc
+    for default_wait in (*RETRY_WAITS, None):
+        try:
+            with opener.open(req, timeout=timeout) as resp:
+                raw = resp.read()
+                if resp.headers.get("Content-Encoding") == "gzip" or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return raw
+        except FetchError:
+            raise
+        except Exception as exc:  # noqa: BLE001 - reported alike, only some are worth a retry
+            wait = None
+            if default_wait is not None and _is_transient(exc):
+                wait = _retry_wait(exc, default_wait)
+            if wait is None or wait > MAX_RETRY_WAIT:
+                raise FetchError(f"{verb} {url} failed: {exc}") from exc
+            print(f"  {verb} {url} failed ({exc}); retrying in {wait}s", file=sys.stderr)
+        time.sleep(wait)
+    raise AssertionError("unreachable: the last attempt returns or raises")
 
 
 def http_get_json(url: str, headers: dict | None = None, *, timeout: int = 60) -> Any:
