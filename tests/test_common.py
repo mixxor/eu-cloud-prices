@@ -1,10 +1,22 @@
+import email.message
+import http.client
 import json
+import ssl
+import urllib.error
 from pathlib import Path
 from unittest import mock
 
 import pytest
 
 from scripts.fetchers import common
+
+
+@pytest.fixture(autouse=True)
+def waits(monkeypatch) -> list[float]:
+    """Record retry waits instead of sleeping through them."""
+    recorded: list[float] = []
+    monkeypatch.setattr(common.time, "sleep", recorded.append)
+    return recorded
 
 
 def test_merge_preserves_hand_maintained_blocks():
@@ -306,3 +318,77 @@ def test_http_get_json_turns_a_non_json_body_into_a_fetch_error():
     with mock.patch.object(common.urllib.request, "build_opener", return_value=opener):
         with pytest.raises(common.FetchError, match=r"GET https://contabo\.com/x failed"):
             common.http_get_json("https://contabo.com/x")
+
+
+# --- retries ----------------------------------------------------------------
+
+AZURE_URL = "https://prices.azure.com/api/retail/prices"
+
+
+def _http_error(code: int, headers: dict | None = None) -> urllib.error.HTTPError:
+    message = email.message.Message()
+    for key, value in (headers or {}).items():
+        message[key] = value
+    return urllib.error.HTTPError(AZURE_URL, code, "nope", message, None)
+
+
+def _get_with_outcomes(*outcomes):
+    """http_get_json against an opener that raises or returns ``outcomes`` in turn."""
+    opener = mock.Mock()
+    opener.open.side_effect = list(outcomes)
+    with mock.patch.object(common.urllib.request, "build_opener", return_value=opener):
+        try:
+            return common.http_get_json(AZURE_URL), opener.open.call_count
+        except common.FetchError as exc:
+            return exc, opener.open.call_count
+
+
+@pytest.mark.parametrize("failure", [
+    TimeoutError("The read operation timed out"),
+    urllib.error.URLError(TimeoutError(60, "Operation timed out")),
+    ConnectionResetError("reset"),
+    http.client.IncompleteRead(b"{"),
+    _http_error(429),
+    _http_error(503),
+])
+def test_a_transient_failure_is_retried(failure, waits):
+    assert _get_with_outcomes(failure, _FakeResponse(b"[1]")) == ([1], 2)
+    assert waits == [common.RETRY_WAITS[0]]
+
+
+def test_a_lasting_failure_is_reported_after_the_last_attempt(waits):
+    attempts = len(common.RETRY_WAITS) + 1
+    result, calls = _get_with_outcomes(*[TimeoutError("timed out")] * attempts)
+    assert isinstance(result, common.FetchError) and "timed out" in str(result)
+    assert calls == attempts
+    assert waits == list(common.RETRY_WAITS)
+
+
+@pytest.mark.parametrize("failure", [
+    _http_error(403),
+    _http_error(404),
+    urllib.error.URLError(ssl.SSLCertVerificationError("bad certificate")),
+    common.FetchError("host 'evil.example.com' is not allowed"),
+])
+def test_a_refusal_is_not_retried(failure, waits):
+    result, calls = _get_with_outcomes(failure, _FakeResponse(b"[1]"))
+    assert isinstance(result, common.FetchError)
+    assert (calls, waits) == (1, [])
+
+
+@pytest.mark.parametrize("header", ["Retry-After", "x-ms-ratelimit-retailprices-retry-after"])
+def test_the_wait_the_server_asks_for_is_honoured(header, waits):
+    assert _get_with_outcomes(_http_error(429, {header: "60"}), _FakeResponse(b"[1]")) == ([1], 2)
+    assert waits == [60]
+
+
+def test_an_unreadable_retry_after_falls_back_to_the_default_wait(waits):
+    _get_with_outcomes(_http_error(503, {"Retry-After": "soon"}), _FakeResponse(b"[1]"))
+    assert waits == [common.RETRY_WAITS[0]]
+
+
+def test_a_wait_beyond_the_limit_gives_up_instead_of_asking_again_early(waits):
+    asked = str(common.MAX_RETRY_WAIT + 1)
+    result, calls = _get_with_outcomes(_http_error(429, {"Retry-After": asked}), _FakeResponse(b"[1]"))
+    assert isinstance(result, common.FetchError)
+    assert (calls, waits) == (1, [])

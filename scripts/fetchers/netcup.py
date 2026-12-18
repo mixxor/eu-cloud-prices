@@ -13,6 +13,11 @@ overview payload does not carry it, so it is read from the product page of the
 first plan of each line (``networkingConfiguration``, option ``ipv4_ipv6``).
 That page also states ``netPrice``, which is checked against the overview
 price so a switch to gross prices cannot go unnoticed.
+
+``includedIpv4: null`` states nothing. The vGPU plans went from 1 to null in
+Dec 2026 while the vGPU page still says "This tariff includes a static IP
+address". Such a plan's own product page decides: if it sells networking
+options, the IPv4 one is added; if it sells none, there is nothing to add.
 """
 
 from __future__ import annotations
@@ -317,8 +322,12 @@ def select_product(card: dict, title: str) -> dict:
         raise common.FetchError(f"netcup: product {name!r} has minimumContractPeriod {chosen['minimumContractPeriod']}")
     if _require_price(chosen.get("price"), "price", repr(name)) <= 0:
         raise common.FetchError(f"netcup: product {name!r} has no price")
-    if _require_int(chosen.get("includedIpv4"), "includedIpv4", repr(name)) not in (0, 1):
-        raise common.FetchError(f"netcup: product {name!r} has includedIpv4 {chosen['includedIpv4']}")
+    if "includedIpv4" not in chosen:
+        raise common.FetchError(f"netcup: product {name!r} has no includedIpv4 field")
+    # null is settled by the product page, see fetch_line().
+    if chosen["includedIpv4"] is not None:
+        if _require_int(chosen["includedIpv4"], "includedIpv4", repr(name)) not in (0, 1):
+            raise common.FetchError(f"netcup: product {name!r} has includedIpv4 {chosen['includedIpv4']}")
     return chosen
 
 
@@ -334,7 +343,11 @@ def product_page_url(product: dict) -> str:
 
 
 def parse_ipv4_surcharge(payload: Any, product: dict, url: str) -> float:
-    """Net monthly price of the IPv4 + IPv6 option for ``product``, from its product page."""
+    """Net monthly price of the IPv4 + IPv6 option for ``product``, from its product page.
+
+    0 if the overview does not state whether IPv4 is included and the product
+    page sells no networking options.
+    """
     name = product["name"]
     data = payload.get("data") if isinstance(payload, dict) else None
     blocks = [
@@ -362,6 +375,9 @@ def parse_ipv4_surcharge(payload: Any, product: dict, url: str) -> float:
             )
 
         options = variant.get("networkingConfiguration")
+        if options is None and product["includedIpv4"] is None:
+            surcharges.add(0.0)
+            continue
         prices = [
             option.get("price") for option in (options if isinstance(options, list) else [])
             if isinstance(option, dict) and option.get("option") == IPV4_OPTION
@@ -435,7 +451,11 @@ def fetch_line(ctx: common.Context, line: ProductLine) -> list[dict]:
         product = select_product(card, title)
 
         surcharge = 0.0
-        if product["includedIpv4"] == 0:
+        if product["includedIpv4"] is None:
+            page_url = product_page_url(product)
+            page = decode_nuxt_payload(ctx.http_get_text(page_url), page_url)
+            surcharge = parse_ipv4_surcharge(page, product, page_url)
+        elif product["includedIpv4"] == 0:
             # One product page per line, not per plan: the option is priced
             # identically on every plan (checked on the first and last plan of
             # each line in Dec 2026), and 23 extra requests a run buy nothing.

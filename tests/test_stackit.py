@@ -229,3 +229,30 @@ def test_repeated_cursor_raises_instead_of_looping():
     with pytest.raises(common.FetchError, match="same page cursor"):
         stackit.fetch(mock_ctx, region="eu01")
     assert mock_ctx.http_get_json.call_count == 2
+
+
+EMPTY_PAGE = {"meta": {"hasNextPage": False, "nextCursor": None}, "data": []}
+
+
+def test_an_empty_catalogue_is_asked_for_again(monkeypatch):
+    """Issue #120: one run got a 200 without instance SKUs, later runs did not."""
+    waits = []
+    monkeypatch.setattr(stackit.time, "sleep", waits.append)
+    mock_ctx = mock.Mock(spec=common.Context)
+    mock_ctx.http_get_json.side_effect = [
+        EMPTY_PAGE, {"meta": {"hasNextPage": False, "nextCursor": None}, "data": FIXTURE_SKUS}]
+
+    payload = stackit.fetch(mock_ctx, region="eu01")
+
+    assert payload["instances"] == stackit.parse_skus(FIXTURE_SKUS)[0]
+    assert waits == [stackit.EMPTY_RETRY_WAIT]
+
+
+def test_a_catalogue_that_stays_empty_raises_with_the_sku_count(monkeypatch):
+    monkeypatch.setattr(stackit.time, "sleep", lambda _: None)
+    mock_ctx = mock.Mock(spec=common.Context)
+    mock_ctx.http_get_json.return_value = EMPTY_PAGE
+
+    with pytest.raises(common.FetchError, match=r"no STACKIT instance SKUs found for region eu01 \(0 SKUs"):
+        stackit.fetch(mock_ctx, region="eu01")
+    assert mock_ctx.http_get_json.call_count == 2

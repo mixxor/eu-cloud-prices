@@ -102,7 +102,12 @@
       "source_type": "official",
       "source_url": "https://www.ovhcloud.com/en/public-cloud/iops/"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.35",
+      "certified_at": "2026-04-15",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.35/ovh"
+    }
   },
   "scaleway": {
     "name": "Scaleway",
@@ -127,7 +132,12 @@
       "source_type": "official",
       "source_url": "https://www.scaleway.com/en/block-storage/"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.37",
+      "certified_at": "2026-08-31",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/scaleway"
+    }
   },
   "ionos": {
     "name": "IONOS",
@@ -154,7 +164,12 @@
       "source_type": "official",
       "source_url": "https://cloud.ionos.com/storage/ssd-performance-classes"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.35",
+      "certified_at": "2026-09-23",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.35/ionos-cloud"
+    }
   },
   "upcloud": {
     "name": "UpCloud",
@@ -180,7 +195,12 @@
       "source_type": "official",
       "source_url": "https://upcloud.com/blog/going-beyond-ssd-with-maxiops/"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.36",
+      "certified_at": "2026-10-16",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.36/upcloud"
+    }
   },
   "exoscale": {
     "name": "Exoscale",
@@ -208,7 +228,12 @@
       "source_type": "official",
       "source_url": "https://www.exoscale.com/block-storage/"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.37",
+      "certified_at": "2026-08-28",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/exoscale"
+    }
   },
   "netcup": {
     "name": "netcup",
@@ -281,7 +306,12 @@
       "source_type": "official",
       "source_url": "https://aws.amazon.com/ebs/volume-types/"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.37",
+      "certified_at": "2026-10-16",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/eks"
+    }
   },
   "gcp": {
     "name": "GCP (GKE)",
@@ -310,7 +340,12 @@
       "source_type": "official",
       "source_url": "https://cloud.google.com/compute/docs/disks/hyperdisks"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.37",
+      "certified_at": "2026-10-16",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/gke"
+    }
   },
   "azure": {
     "name": "Azure (AKS)",
@@ -339,7 +374,12 @@
       "source_type": "official",
       "source_url": "https://learn.microsoft.com/en-us/azure/virtual-machines/disks-types"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.37",
+      "certified_at": "2026-09-23",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/aks"
+    }
   },
   "stackit": {
     "name": "STACKIT",
@@ -368,7 +408,12 @@
       "source_type": "official",
       "source_url": "https://stackit.com/en/products/storage/stackit-block-storage"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.37",
+      "certified_at": "2026-10-28",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/stackit-kubernetes-engine"
+    }
   },
   "infomaniak": {
     "name": "Infomaniak",
@@ -419,7 +464,12 @@
       "source_type": "benchmark",
       "source_url": "https://www.civo.com/learn/benchmarking-kubernetes-storage-using-kubestr"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.37",
+      "certified_at": "2026-09-11",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/civo"
+    }
   },
   "cyso": {
     "name": "Cyso",
@@ -442,7 +492,12 @@
       "source_type": "official",
       "source_url": "https://cyso.cloud/blog/speed-up-10x-save-money-tier-storage"
     },
-    "gpu_available": false
+    "gpu_available": false,
+    "certified_kubernetes": {
+      "version": "1.35",
+      "certified_at": "2026-08-04",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.35/cyso"
+    }
   },
   "webdock": {
     "name": "Webdock",
@@ -517,7 +572,12 @@
     ],
     "egress_free_tb": "unlimited",
     "website": "https://metalstack.cloud/",
-    "gpu_available": false
+    "gpu_available": false,
+    "certified_kubernetes": {
+      "version": "1.35",
+      "certified_at": "2026-08-04",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.35/metalstackcloud"
+    }
   },
   "plusserver": {
     "name": "plusserver",
@@ -536,7 +596,12 @@
     ],
     "egress_free_tb": "unlimited",
     "website": "https://shop.plusserver.com/Kubernetes/Managed-Kubernetes/",
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.36",
+      "certified_at": "2026-10-16",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.36/plusserver-pske"
+    }
   },
   "hostinger": {
     "name": "Hostinger",
@@ -617,7 +682,12 @@
       "source_type": "official",
       "source_url": "https://gcore.com/docs/cloud/volumes/about-volumes"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.36",
+      "certified_at": "2026-07-21",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.36/gcore"
+    }
   },
   "cleura": {
     "name": "Cleura",
@@ -728,7 +798,12 @@
       "source_type": "official",
       "source_url": "https://docs.nws.netways.de/en/cloud/reference/storage-classes/"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.36",
+      "certified_at": "2026-07-22",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.36/nws"
+    }
   },
   "scaleup": {
     "name": "ScaleUp Technologies",
@@ -769,7 +844,12 @@
     ],
     "egress_free_tb": "unlimited",
     "website": "https://nebius.com/services/managed-kubernetes",
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.36",
+      "certified_at": "2026-09-11",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.36/nebius"
+    }
   },
   "hikube": {
     "name": "Hikube",
@@ -790,7 +870,12 @@
     ],
     "egress_free_tb": "unlimited",
     "website": "https://hikube.cloud/en/managed-kubernetes",
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.35",
+      "certified_at": "2026-05-08",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.35/hikube"
+    }
   },
   "tcloud": {
     "name": "T Cloud Public",
@@ -853,7 +938,12 @@
       "source_type": "official",
       "source_url": "https://elastx.se/en/openstack/pricing"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.36",
+      "certified_at": "2026-05-20",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.36/elastx"
+    }
   },
   "syseleven": {
     "name": "SysEleven",
@@ -879,7 +969,12 @@
       "source_type": "official",
       "source_url": "https://www.syseleven.de/wp-content/uploads/2026/06/SysEleven-Public-Cloud-Preisliste.pdf"
     },
-    "gpu_available": true
+    "gpu_available": true,
+    "certified_kubernetes": {
+      "version": "1.37",
+      "certified_at": "2026-10-16",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.37/metakube-openstack"
+    }
   },
   "verda": {
     "name": "Verda",

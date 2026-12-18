@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+import sys
+import time
 import urllib.parse
 from typing import Any
 
@@ -12,6 +14,9 @@ BASE_URL = "https://pim.api.stackit.cloud/v3beta1/skus"
 PAGE_SIZE = 100
 #: Safety net: the API returns ~8 pages of 100 for eu01 (Oct 2026).
 MAX_PAGES = 200
+#: Seconds before asking again for a catalogue that came without instances
+#: (seen once, 2026-12-12; it was complete again later).
+EMPTY_RETRY_WAIT = 60
 DEFAULT_REGION = "eu01"
 LOCATION = "eu-de"
 
@@ -154,8 +159,8 @@ def parse_skus(skus: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], float 
     return instances, k8s_cost
 
 
-def fetch(ctx: common.Context, region: str = DEFAULT_REGION) -> dict[str, Any]:
-    """Fetch all pages from STACKIT PIM v3beta1 endpoint and return price file payload."""
+def _fetch_skus(ctx: common.Context, region: str) -> list[dict[str, Any]]:
+    """All SKUs of ``region``, across all pages of the PIM v3beta1 endpoint."""
     all_skus: list[dict[str, Any]] = []
     cursor: str | None = None
 
@@ -182,9 +187,22 @@ def fetch(ctx: common.Context, region: str = DEFAULT_REGION) -> dict[str, Any]:
     else:
         raise common.FetchError(f"STACKIT PIM paging did not finish within {MAX_PAGES} pages")
 
-    instances, k8s_cost = parse_skus(all_skus)
+    return all_skus
+
+
+def fetch(ctx: common.Context, region: str = DEFAULT_REGION) -> dict[str, Any]:
+    """Return the price file payload for ``region``."""
+    skus = _fetch_skus(ctx, region)
+    instances, k8s_cost = parse_skus(skus)
     if not instances:
-        raise common.FetchError(f"no STACKIT instance SKUs found for region {region}")
+        print(f"  STACKIT returned {len(skus)} SKUs, no instances; retrying in {EMPTY_RETRY_WAIT}s", file=sys.stderr)
+        time.sleep(EMPTY_RETRY_WAIT)
+        skus = _fetch_skus(ctx, region)
+        instances, k8s_cost = parse_skus(skus)
+    if not instances:
+        raise common.FetchError(
+            f"no STACKIT instance SKUs found for region {region} ({len(skus)} SKUs returned)"
+        )
 
     payload: dict[str, Any] = {
         "provider": "stackit",
