@@ -104,9 +104,9 @@
     },
     "gpu_available": true,
     "certified_kubernetes": {
-      "version": "1.35",
-      "certified_at": "2026-04-15",
-      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.35/ovh"
+      "version": "1.36",
+      "certified_at": "2026-12-18",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.36/ovh"
     }
   },
   "scaleway": {
@@ -574,9 +574,9 @@
     "website": "https://metalstack.cloud/",
     "gpu_available": false,
     "certified_kubernetes": {
-      "version": "1.35",
-      "certified_at": "2026-08-04",
-      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.35/metalstackcloud"
+      "version": "1.36",
+      "certified_at": "2026-12-18",
+      "source_url": "https://github.com/cncf/k8s-conformance/tree/master/v1.36/metalstackcloud"
     }
   },
   "plusserver": {
