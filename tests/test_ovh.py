@@ -202,6 +202,54 @@ def test_micro_unit_conversion_with_divergent_rounding():
     assert inst["price_monthly"] == 9.01
 
 
+def _addon(plan_code, price=1000000, os_family="linux", tags=None):
+    return {
+        "planCode": plan_code,
+        "product": "publiccloud-instance",
+        "pricings": [{"price": price, "intervalUnit": "hour", "capacities": ["consumption"]}],
+        "blobs": {"tags": tags, "technical": {"os": {"family": os_family}}},
+    }
+
+
+@pytest.mark.parametrize("addon", [
+    _addon("zz-legacy.consumption", tags=["legacy"]),
+    _addon("win-zz-7.consumption", os_family="windows", tags=["active"]),
+    _addon("zz-announced.consumption", price=0),
+], ids=["legacy", "windows", "no-price-yet"])
+def test_unmapped_flavors_outside_the_dataset_are_not_reported(addon):
+    assert ovh.parse_addons([addon], SPECS) == ([], [])
+
+
+def test_announced_flavor_is_reported_once_it_has_a_price():
+    """OVH lists new generations at price 0 first; the first real price must surface them."""
+    addons = [_addon("zz-8.consumption", price=0), _addon("zz-8.consumption.3AZ", price=5000000)]
+
+    assert ovh.parse_addons(addons, SPECS) == ([], ["zz-8"])
+
+
+def test_unmapped_flavor_without_blobs_is_still_reported():
+    addon = {**_addon("zz-8.consumption"), "blobs": None}
+
+    assert ovh.parse_addons([addon], SPECS) == ([], ["zz-8"])
+
+
+def test_mapped_flavor_stays_published_when_ovh_tags_it_legacy():
+    instances, unknown = ovh.parse_addons([_addon("b2-7.consumption", tags=["legacy"])], SPECS)
+
+    assert [i["id"] for i in instances] == ["b2-7"]
+    assert unknown == []
+
+
+def test_gpu_flavor_specs_match_the_recorded_catalog():
+    """a100-180 as recorded: 15 vCore, 180 GB RAM, 300 GB NVMe, 1x A100 80 GB, 2.75 EUR/h."""
+    by_id = {i["id"]: i for i in ovh.parse_addons(CLOUD_CATALOG["addons"], SPECS)[0]}
+    inst = by_id["a100-180"]
+
+    assert (inst["vcpu"], inst["ram_gb"], inst["disk_gb"], inst["disk_type"]) == (15, 180, 300, "nvme")
+    assert (inst["gpu"], inst["gpu_model"], inst["category"]) == (1, "A100 80GB", "gpu")
+    assert inst["price_hourly"] == 2.75
+
+
 # --- VPS range (second catalog) ---
 
 from scripts.fetchers import common  # noqa: E402
