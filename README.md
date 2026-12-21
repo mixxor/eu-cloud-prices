@@ -135,12 +135,16 @@ constant for every provider. One provider's file previously used 720, which
 made it look ~1.4% cheaper than its competitors in any comparison. Consistency
 matters more here than matching any single provider's own arithmetic.
 
-**OVH's flavor specs are maintained by hand.** OVH's public catalog publishes
-prices but no vCPU/RAM/disk figures, so `scripts/fetchers/data/ovh_flavors.json`
-supplies them. Flavors absent from that map are reported in the file's
-`unknown_plan_codes` rather than dropped, which is why the count is large — OVH
-sells far more tiers (GPU, bare metal, high-memory) than this dataset covers.
-Adding a tier means adding its specs to that map.
+**OVH's flavor specs are maintained by hand.**
+`scripts/fetchers/data/ovh_flavors.json` supplies vCPU, RAM, disk and GPU
+figures. OVH's catalog carries a technical sheet per flavor to copy them from,
+but it is incomplete (it omits the NVMe data disks of the `i1` flavors), so
+check a new entry against ovhcloud.com. `disk_gb` is the sum of all local disks,
+except for `i1`, which counts only the data disks. Flavors absent from the map
+are reported in the file's `unknown_plan_codes`, with three groups left out on
+purpose: flavors OVH tags `legacy`, Windows flavors, and flavors listed at price
+0 (announced, not yet priced; they are reported once a price appears). Adding a
+tier means adding its specs to that map.
 
 **OVH is one file from two catalogs.** Besides the Public Cloud flavors, the
 fetcher reads OVH's VPS order catalog and adds the range OVH currently sells

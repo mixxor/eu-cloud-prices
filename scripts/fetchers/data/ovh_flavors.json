@@ -1,4 +1,70 @@
 {
+  "a10-180": {
+    "vcpu": 120,
+    "ram_gb": 170,
+    "disk_gb": 400,
+    "disk_type": "ssd",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "A10-180",
+    "gpu": 4,
+    "gpu_model": "A10 24GB"
+  },
+  "a10-45": {
+    "vcpu": 30,
+    "ram_gb": 42,
+    "disk_gb": 400,
+    "disk_type": "ssd",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "A10-45",
+    "gpu": 1,
+    "gpu_model": "A10 24GB"
+  },
+  "a10-90": {
+    "vcpu": 60,
+    "ram_gb": 85,
+    "disk_gb": 400,
+    "disk_type": "ssd",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "A10-90",
+    "gpu": 2,
+    "gpu_model": "A10 24GB"
+  },
+  "a100-180": {
+    "vcpu": 15,
+    "ram_gb": 180,
+    "disk_gb": 300,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "A100-180",
+    "gpu": 1,
+    "gpu_model": "A100 80GB"
+  },
+  "a100-360": {
+    "vcpu": 30,
+    "ram_gb": 360,
+    "disk_gb": 500,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "A100-360",
+    "gpu": 2,
+    "gpu_model": "A100 80GB"
+  },
+  "a100-720": {
+    "vcpu": 60,
+    "ram_gb": 720,
+    "disk_gb": 500,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "A100-720",
+    "gpu": 4,
+    "gpu_model": "A100 80GB"
+  },
   "b2-120": {
     "vcpu": 32,
     "ram_gb": 120,
@@ -287,6 +353,61 @@
     "category": "burstable",
     "name": "D2-8"
   },
+  "h100-1520": {
+    "vcpu": 120,
+    "ram_gb": 1520,
+    "disk_gb": 15560,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "H100-1520",
+    "gpu": 4,
+    "gpu_model": "H100 80GB"
+  },
+  "h100-380": {
+    "vcpu": 30,
+    "ram_gb": 380,
+    "disk_gb": 4040,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "H100-380",
+    "gpu": 1,
+    "gpu_model": "H100 80GB"
+  },
+  "h100-760": {
+    "vcpu": 60,
+    "ram_gb": 760,
+    "disk_gb": 7880,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "H100-760",
+    "gpu": 2,
+    "gpu_model": "H100 80GB"
+  },
+  "h200-1920": {
+    "vcpu": 224,
+    "ram_gb": 1920,
+    "disk_gb": 31120,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "H200-1920",
+    "gpu": 8,
+    "gpu_model": "H200 141GB"
+  },
+  "h200-1920-eph": {
+    "vcpu": 224,
+    "ram_gb": 1920,
+    "disk_gb": 20400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "H200-1920-EPH",
+    "gpu": 8,
+    "gpu_model": "H200 141GB"
+  },
   "i1-180": {
     "vcpu": 32,
     "ram_gb": 180,
@@ -313,6 +434,72 @@
     "architecture": "x86",
     "category": "storage",
     "name": "I1-90"
+  },
+  "l4-180": {
+    "vcpu": 45,
+    "ram_gb": 180,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "L4-180",
+    "gpu": 2,
+    "gpu_model": "L4 24GB"
+  },
+  "l4-360": {
+    "vcpu": 90,
+    "ram_gb": 360,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "L4-360",
+    "gpu": 4,
+    "gpu_model": "L4 24GB"
+  },
+  "l4-90": {
+    "vcpu": 22,
+    "ram_gb": 90,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "L4-90",
+    "gpu": 1,
+    "gpu_model": "L4 24GB"
+  },
+  "l40s-180": {
+    "vcpu": 30,
+    "ram_gb": 180,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "L40S-180",
+    "gpu": 2,
+    "gpu_model": "L40S 48GB"
+  },
+  "l40s-360": {
+    "vcpu": 60,
+    "ram_gb": 360,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "L40S-360",
+    "gpu": 4,
+    "gpu_model": "L40S 48GB"
+  },
+  "l40s-90": {
+    "vcpu": 15,
+    "ram_gb": 90,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "L40S-90",
+    "gpu": 1,
+    "gpu_model": "L40S 48GB"
   },
   "r2-120": {
     "vcpu": 8,
@@ -421,6 +608,138 @@
     "architecture": "x86",
     "category": "memory",
     "name": "R3-64"
+  },
+  "rtx5000-28": {
+    "vcpu": 4,
+    "ram_gb": 28,
+    "disk_gb": 400,
+    "disk_type": "ssd",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "RTX5000-28",
+    "gpu": 1,
+    "gpu_model": "Quadro RTX 5000 16GB"
+  },
+  "rtx5000-56": {
+    "vcpu": 8,
+    "ram_gb": 56,
+    "disk_gb": 400,
+    "disk_type": "ssd",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "RTX5000-56",
+    "gpu": 2,
+    "gpu_model": "Quadro RTX 5000 16GB"
+  },
+  "rtx5000-84": {
+    "vcpu": 16,
+    "ram_gb": 84,
+    "disk_gb": 400,
+    "disk_type": "ssd",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "RTX5000-84",
+    "gpu": 3,
+    "gpu_model": "Quadro RTX 5000 16GB"
+  },
+  "t1-180": {
+    "vcpu": 36,
+    "ram_gb": 180,
+    "disk_gb": 4050,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T1-180",
+    "gpu": 4,
+    "gpu_model": "Tesla V100 16GB"
+  },
+  "t1-45": {
+    "vcpu": 8,
+    "ram_gb": 45,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T1-45",
+    "gpu": 1,
+    "gpu_model": "Tesla V100 16GB"
+  },
+  "t1-90": {
+    "vcpu": 18,
+    "ram_gb": 90,
+    "disk_gb": 800,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T1-90",
+    "gpu": 2,
+    "gpu_model": "Tesla V100 16GB"
+  },
+  "t1-le-180": {
+    "vcpu": 32,
+    "ram_gb": 180,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T1-LE-180",
+    "gpu": 4,
+    "gpu_model": "Tesla V100 16GB"
+  },
+  "t1-le-45": {
+    "vcpu": 8,
+    "ram_gb": 45,
+    "disk_gb": 300,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T1-LE-45",
+    "gpu": 1,
+    "gpu_model": "Tesla V100 16GB"
+  },
+  "t1-le-90": {
+    "vcpu": 16,
+    "ram_gb": 90,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T1-LE-90",
+    "gpu": 2,
+    "gpu_model": "Tesla V100 16GB"
+  },
+  "t2-180": {
+    "vcpu": 60,
+    "ram_gb": 180,
+    "disk_gb": 4050,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T2-180",
+    "gpu": 4,
+    "gpu_model": "Tesla V100S 32GB"
+  },
+  "t2-45": {
+    "vcpu": 15,
+    "ram_gb": 45,
+    "disk_gb": 400,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T2-45",
+    "gpu": 1,
+    "gpu_model": "Tesla V100S 32GB"
+  },
+  "t2-90": {
+    "vcpu": 30,
+    "ram_gb": 90,
+    "disk_gb": 800,
+    "disk_type": "nvme",
+    "architecture": "x86",
+    "category": "gpu",
+    "name": "T2-90",
+    "gpu": 2,
+    "gpu_model": "Tesla V100S 32GB"
   },
   "t2-le-180": {
     "vcpu": 60,

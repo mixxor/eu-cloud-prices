@@ -2,8 +2,9 @@
 
 Two catalogs feed one price file: Public Cloud flavors (``/cloud``) and the VPS
 range (``/vps``). Prices are in micro-units: 1_040_000 renders as "0.01 EUR".
-The cloud catalog has no hardware specs, so they come from
-data/ovh_flavors.json; the VPS catalog carries its own.
+Cloud flavor specs come from the reviewed map in data/ovh_flavors.json, not from
+the catalog's own technical sheet, which is incomplete (it omits the NVMe data
+disks of the i1 flavors); the VPS specs are read from the VPS catalog.
 """
 
 from __future__ import annotations
@@ -55,6 +56,21 @@ def load_specs(path: Path = SPECS_PATH) -> dict:
     return json.loads(path.read_text())
 
 
+def _needs_spec_entry(addon: dict, hourly: float) -> bool:
+    """Whether a flavor missing from the spec map is worth reporting.
+
+    Three groups are left out of the dataset on purpose, so reporting them would
+    only bury the flavors that do need an entry:
+    - "legacy" flavors, which OVH no longer sells;
+    - Windows flavors, the same hardware with a licence on top;
+    - flavors at price 0, which OVH has announced but not priced yet. They are
+      reported as soon as a real price appears.
+    """
+    blobs = addon.get("blobs") or {}
+    os_family = ((blobs.get("technical") or {}).get("os") or {}).get("family")
+    return hourly > 0 and os_family != "windows" and "legacy" not in (blobs.get("tags") or [])
+
+
 def parse_addons(addons: list[dict], specs: dict) -> tuple[list[dict], list[str]]:
     by_flavor: dict[str, float] = {}
     by_suffix: dict[str, str] = {}  # Track which suffix was used for deduplication
@@ -91,7 +107,8 @@ def parse_addons(addons: list[dict], specs: dict) -> tuple[list[dict], list[str]
         hourly = pricings[0]["price"] / MICRO_UNITS
 
         if flavor not in specs:
-            unknown.add(flavor)
+            if _needs_spec_entry(addon, hourly):
+                unknown.add(flavor)
             continue
 
         # Prefer the plain ".consumption" rate when both variants are present.
