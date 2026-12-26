@@ -3,10 +3,10 @@ name: Validate Price Files
 on:
   pull_request:
     branches: [main]
-    paths: ['prices/**', 'providers.json', 'scripts/**', 'tests/**', 'requirements-dev.txt', 'pytest.ini']
+    paths: ['prices/**', 'providers.json', 'platforms.json', 'platforms.schema.json', 'scripts/**', 'tests/**', 'requirements-dev.txt', 'pytest.ini']
   push:
     branches: [main]
-    paths: ['prices/**', 'providers.json', 'scripts/**', 'tests/**', 'requirements-dev.txt', 'pytest.ini']
+    paths: ['prices/**', 'providers.json', 'platforms.json', 'platforms.schema.json', 'scripts/**', 'tests/**', 'requirements-dev.txt', 'pytest.ini']
   workflow_dispatch:
 
 jobs:

@@ -16,6 +16,7 @@ comes from something that actually went wrong or got discussed in a past PR.
 | Add a provider | `prices/<slug>.json`, `providers.json`, README table | `normalized.json` |
 | Fix / update prices | `prices/<slug>.json` | `normalized.json` |
 | Fix provider metadata (certs, locations, links, IOPS) | `providers.json` | `prices/*.json` |
+| Add or fix a Kubernetes platform (fee only) | `platforms.json` | `providers.json`, `prices/*.json` |
 | Fix an automated provider's data | `scripts/fetchers/<slug>.py` + tests | `prices/<slug>.json` |
 | Change tooling | `scripts/**`, `tests/**` | committed data files |
 
@@ -85,6 +86,8 @@ colocation. Capacity rented from another provider is not listed a second time: n
 on rented dedicated servers, no resold cloud instances, no managed Kubernetes on top of
 someone else's cloud. The upstream is what gets compared, and it is usually already
 here. #105 was declined for this (VMs on servers rented from two listed providers).
+Managed Kubernetes on a listed provider goes into
+[`platforms.json`](#kubernetes-platforms) instead.
 
 **2. It sells general-purpose servers.**
 Root access to a VM or bare-metal machine with a public IPv4 address of its own,
@@ -226,6 +229,30 @@ Field rules that have actually come up in review:
 - **`storage_iops`** — only with a `source_url`. Omit the whole block if the numbers
   are not published.
 - **`type`** — `vm-only` or `managed`; must agree with `managed_k8s`.
+
+## Kubernetes platforms
+
+Some companies manage Kubernetes on another provider's servers. They are not providers
+here: they get no price file, no `providers.json` entry and no rank. `platforms.json`
+holds only what they charge on top, and the server prices come from the provider's own file.
+
+A platform is listed when all four points hold:
+
+1. It runs on a provider in `providers.json`, and the servers stay in the customer's own
+   account there. Resold servers are out.
+2. Its fee can be calculated from public figures: a price list, or a public calculator
+   whose results the formula reproduces (at least three results in `fee_samples`; the
+   tests check them). Quote-only plans are left out.
+3. An incorporated company stands behind it, as for providers.
+4. `self_service` says whether it can be ordered without a call. `false` is allowed and
+   is shown on the site.
+
+`control_plane` decides which servers the customer pays for: `platform` means the fee
+covers the control plane, `customer` means it runs on extra servers in the customer's account.
+`ha` is set per plan: `true` for a replicated control plane, `false` for a single zone or a
+single server, so a development plan is not compared with a production setup.
+
+The file is maintained by hand and validated against `platforms.schema.json`.
 
 ## Updating prices for an existing provider
 
