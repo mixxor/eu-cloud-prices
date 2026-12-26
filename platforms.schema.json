@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Managed Kubernetes platforms that run on a listed provider",
+  "type": "object",
+  "propertyNames": { "pattern": "^[a-z0-9-]+$" },
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["name", "company", "country", "website", "runs_on", "control_plane", "self_service", "plans", "fee_source", "currency", "fetched_at", "source_url"],
+    "properties": {
+      "name": { "type": "string" },
+      "company": { "type": "string" },
+      "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+      "website": { "type": "string", "pattern": "^https://" },
+      "runs_on": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string" }, "description": "Slugs from providers.json" },
+      "control_plane": { "enum": ["platform", "customer"], "description": "platform = run by the platform, covered by the fee; customer = on servers in the customer's account, billed by the provider" },
+      "self_service": { "type": "boolean" },
+      "plans": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "name", "ha", "base_monthly", "base_per"],
+          "properties": {
+            "id": { "type": "string" },
+            "name": { "type": "string" },
+            "ha": { "type": "boolean", "description": "true = replicated control plane, false = a single zone or a single server" },
+            "base_monthly": { "type": "number", "minimum": 0 },
+            "base_per": { "enum": ["cluster", "account"] },
+            "infra_percent": { "type": "number", "exclusiveMinimum": 0, "description": "Percent of the monthly provider bill" },
+            "included_vcpu": { "type": "number", "minimum": 0 },
+            "price_per_vcpu_monthly": { "type": "number", "exclusiveMinimum": 0, "description": "Per vCPU above included_vcpu" },
+            "sla_percent": { "type": "number", "minimum": 90, "maximum": 100 }
+          }
+        }
+      },
+      "fee_source": { "enum": ["price_list", "calculator"] },
+      "fee_samples": {
+        "type": "array",
+        "minItems": 3,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["infra_monthly", "fee_monthly"],
+          "properties": { "infra_monthly": { "type": "number" }, "fee_monthly": { "type": "number" } }
+        }
+      },
+      "currency": { "const": "EUR" },
+      "fetched_at": { "type": "string" },
+      "source_url": { "type": "string", "pattern": "^https://" },
+      "notes": { "type": "string" }
+    },
+    "if": { "properties": { "fee_source": { "const": "calculator" } } },
+    "then": { "required": ["fee_samples"] }
+  }
+}

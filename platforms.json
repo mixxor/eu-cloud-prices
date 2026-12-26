@@ -1,0 +1,67 @@
+{
+  "cloudfleet": {
+    "name": "Cloudfleet",
+    "company": "Cloudfleet GmbH",
+    "country": "DE",
+    "website": "https://cloudfleet.ai/lp/managed-hetzner-kubernetes/",
+    "runs_on": ["hetzner"],
+    "control_plane": "platform",
+    "self_service": true,
+    "plans": [
+      {
+        "id": "basic",
+        "name": "Basic",
+        "ha": false,
+        "base_monthly": 12,
+        "base_per": "cluster",
+        "included_vcpu": 8,
+        "price_per_vcpu_monthly": 2.45
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "ha": true,
+        "base_monthly": 69,
+        "base_per": "cluster",
+        "included_vcpu": 24,
+        "price_per_vcpu_monthly": 4.95,
+        "sla_percent": 99.95
+      }
+    ],
+    "fee_source": "price_list",
+    "currency": "EUR",
+    "fetched_at": "2026-12-26T00:00:00Z",
+    "source_url": "https://cloudfleet.ai/pricing/",
+    "notes": "Excl. VAT. Basic: single-zone control plane on shared compute, best-effort uptime, meant for development (cloudfleet.ai/docs/cluster-management/cluster-types/). Enterprise (from 499) left out: needs a sales call. runs_on lists only providers whose support was checked."
+  },
+  "syself": {
+    "name": "Syself Autopilot",
+    "company": "Syself GmbH",
+    "country": "DE",
+    "website": "https://syself.com/hetzner",
+    "runs_on": ["hetzner"],
+    "control_plane": "customer",
+    "self_service": false,
+    "plans": [
+      {
+        "id": "autopilot",
+        "name": "Autopilot",
+        "ha": true,
+        "base_monthly": 299,
+        "base_per": "account",
+        "infra_percent": 25,
+        "sla_percent": 99.9
+      }
+    ],
+    "fee_source": "calculator",
+    "fee_samples": [
+      { "infra_monthly": 422.78, "fee_monthly": 404.7 },
+      { "infra_monthly": 593.31, "fee_monthly": 447.33 },
+      { "infra_monthly": 2726.87, "fee_monthly": 980.72 }
+    ],
+    "currency": "EUR",
+    "fetched_at": "2026-12-26T00:00:00Z",
+    "source_url": "https://syself.com/pricing/calculator",
+    "notes": "Excl. VAT. Fee formula derived from fee_samples, not stated on the pricing page. The percentage applies to servers, load balancers and traffic, not to storage volumes. ha: priced with 3 control-plane servers (the calculator offers 1, 3 or 5). SLA is the annual average for the management platform. Trial starts with a call."
+  }
+}

@@ -48,7 +48,8 @@ Data source for [eucloudcost.com](https://www.eucloudcost.com)
 │   ├── aws.json
 │   └── ...
 ├── normalized.json      # Combined data from all providers
-└── providers.json       # Provider metadata (features, certifications, locations)
+├── providers.json       # Provider metadata (features, certifications, locations)
+└── platforms.json       # Managed K8s platforms that run on a listed provider (fee only)
 ```
 
 ## Automated updates
