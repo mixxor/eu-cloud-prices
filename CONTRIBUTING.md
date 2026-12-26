@@ -233,8 +233,10 @@ Field rules that have actually come up in review:
 ## Kubernetes platforms
 
 Some companies manage Kubernetes on another provider's servers. They are not providers
-here: they get no price file, no `providers.json` entry and no rank. `platforms.json`
+here: they get no price file, no `providers.json` entry and no provider page. `platforms.json`
 holds only what they charge on top, and the server prices come from the provider's own file.
+The site ranks them only in the Kubernetes calculator, as servers plus fee, with the first
+plan that has `ha: true`.
 
 A platform is listed when all four points hold:
 
