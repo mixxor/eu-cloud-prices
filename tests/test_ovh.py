@@ -363,3 +363,23 @@ def test_fetch_fails_when_no_vps_plan_is_on_sale(tmp_path):
 
     with pytest.raises(common.FetchError, match="VPS"):
         ovh.fetch(_ctx(tmp_path, catalog))
+
+
+def _hourly(plan_code, price, product="publiccloud-instance"):
+    return {"planCode": plan_code, "product": product,
+            "pricings": [{"price": price, "intervalUnit": "hour", "capacities": ["consumption"]}]}
+
+
+def test_generation_3_price_includes_the_local_disk():
+    addons = [_hourly("b3-8.consumption", 5120000), _hourly("b2-7.consumption", 5120000),
+              _hourly(ovh.LOCAL_STORAGE_PLAN, 14580, product="storage")]
+
+    by_id = {i["id"]: i for i in ovh.parse_addons(addons, SPECS)[0]}
+
+    assert by_id["b3-8"]["price_monthly"] == round((0.0512 + 50 * 0.0001458) * 730, 2)
+    assert by_id["b2-7"]["price_monthly"] == round(0.0512 * 730, 2)
+
+
+def test_generation_3_fails_loudly_without_a_disk_price():
+    with pytest.raises(ovh.common.FetchError):
+        ovh.parse_addons([_hourly("b3-8.consumption", 5120000)], SPECS)

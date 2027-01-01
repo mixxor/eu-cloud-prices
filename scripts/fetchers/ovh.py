@@ -37,6 +37,9 @@ VPS_ARCHITECTURE = "x86"
 
 NOTES = (
     "Public Cloud flavors: hourly consumption rate x 730. "
+    "B3, C3 and R3 include their local disk: since 2026-10-01 OVH bills it separately "
+    "per GB, but its size is fixed per flavor and cannot be removed. A public IPv4 is "
+    "optional and not included (see primary_ip). "
     "VPS (category 'vps'): the range OVH currently sells, from the VPS order catalog, "
     "at the monthly price without commitment; ovhcloud.com advertises the cheaper "
     "12-month commitment price as 'from'. VPS are billed monthly, so they carry no "
@@ -44,6 +47,14 @@ NOTES = (
     "cannot be Managed Kubernetes Service worker nodes. "
     "All prices excl. VAT: both catalogs list price and tax separately."
 )
+
+#: Since 2026-10-01 the local disk of generation 3 flavors is its own billing
+#: line. The disk comes with the flavor and cannot be dropped, so its price is
+#: added to the compute rate; older families still include it.
+#: https://blog.ovhcloud.com/en/posts/public-cloud-pricing-update-october-2026/
+LOCAL_STORAGE_FAMILIES = ("b3-", "c3-", "r3-")
+LOCAL_STORAGE_PLAN = "instance.local-storage-gen3-gb.hour.consumption"
+PUBLIC_IPV4_PLAN = "publicip.ip.hour.consumption"
 
 #: Plan-code suffixes to keep. ".consumption" is the plain hourly rate and
 #: ".consumption.3AZ" its three-AZ variant. ".monthly.postpaid" is a different,
@@ -69,6 +80,18 @@ def _needs_spec_entry(addon: dict, hourly: float) -> bool:
     blobs = addon.get("blobs") or {}
     os_family = ((blobs.get("technical") or {}).get("os") or {}).get("family")
     return hourly > 0 and os_family != "windows" and "legacy" not in (blobs.get("tags") or [])
+
+
+def hourly_rate(addons: list[dict], plan_code: str) -> float | None:
+    """Price of one ".hour.consumption" addon, or None if the catalog lacks it.
+
+    intervalUnit is not checked: the public IPv4 line says "none" although its
+    plan code and description are hourly.
+    """
+    for addon in addons:
+        if addon.get("planCode") == plan_code and addon.get("pricings"):
+            return addon["pricings"][0]["price"] / MICRO_UNITS
+    return None
 
 
 def parse_addons(addons: list[dict], specs: dict) -> tuple[list[dict], list[str]]:
@@ -116,9 +139,15 @@ def parse_addons(addons: list[dict], specs: dict) -> tuple[list[dict], list[str]
             by_flavor[flavor] = hourly
             by_suffix[flavor] = suffix
 
+    disk_rate = hourly_rate(addons, LOCAL_STORAGE_PLAN)
     instances = []
     for flavor, hourly in sorted(by_flavor.items()):
         spec = specs[flavor]
+        if flavor.startswith(LOCAL_STORAGE_FAMILIES):
+            # Publishing the compute rate alone would understate the bill.
+            if disk_rate is None:
+                raise common.FetchError(f"{LOCAL_STORAGE_PLAN} missing, cannot price {flavor}")
+            hourly += spec["disk_gb"] * disk_rate
         instance = {
             "id": flavor,
             "name": spec["name"],
@@ -228,6 +257,10 @@ def fetch(ctx: common.Context) -> dict:
     if not instances:
         raise common.FetchError("no publiccloud-instance addons matched")
 
+    ipv4_hourly = hourly_rate(data["addons"], PUBLIC_IPV4_PLAN)
+    if ipv4_hourly is None:
+        raise common.FetchError(f"{PUBLIC_IPV4_PLAN} missing in the cloud catalog")
+
     vps_instances, vps_unknown = parse_vps_plans(ctx.http_get_json(VPS_URL))
 
     # A catalog change that hides every VPS plan must fail the run, not
@@ -242,6 +275,7 @@ def fetch(ctx: common.Context) -> dict:
         "manual": False,
         "vat_included": False,
         "instances": instances + vps_instances,
+        "primary_ip": {"price_monthly": round(ipv4_hourly * HOURS_PER_MONTH, 2), "currency": "EUR"},
         # Always set, even when empty: merge_price_file's shallow overlay
         # would otherwise never clear a stale list from a prior run.
         "unknown_plan_codes": sorted(unknown + vps_unknown),
